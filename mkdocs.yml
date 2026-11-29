@@ -110,5 +110,6 @@ nav:
       - PyMQ: https://robcox2910.github.io/pymq/
       - PyLLM: https://robcox2910.github.io/pyllm/
       - "[You are here] PyScheduler": https://robcox2910.github.io/pyscheduler/
+      - PyCPU: https://robcox2910.github.io/pycpu/
       - PyStack: https://robcox2910.github.io/pystack/
   # series-nav:end
