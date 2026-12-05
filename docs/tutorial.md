@@ -561,3 +561,13 @@ them:
 
 Or install PyScheduler and compare it with yours:
 `pip install fromscratch-pyscheduler`.
+
+<!-- series:next-tutorial:start -->
+## What's Next
+
+Want to go deeper? The [PyScheduler docs](index.md) explain every idea from this tutorial in more detail and show what the full project can do.
+
+Next tutorial: [PyCPU](https://robcox2910.github.io/pycpu/tutorial/): you'll build a tiny 16-bit CPU that runs instructions stored as numbers, and an assembler that turns words into them.
+
+Or pick any other tutorial from the [Build It Yourself](https://robcox2910.github.io/tutorials/) page. Each one stands on its own, so you can start wherever you like.
+<!-- series:next-tutorial:end -->
