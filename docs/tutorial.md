@@ -25,7 +25,7 @@ of what you're about to write.
 
 Make a new file called `tiny_scheduler.py` and build it up as you go.
 
-## Step 1: A clock and a job
+## Step 1: A Clock and a Job
 
 Your clock is just a whole number: the minutes since midnight on day 1.
 So 540 is 9:00 on day 1, and 1,440 (24 times 60) is midnight at the start
@@ -85,7 +85,7 @@ day 2 13:30
 bake first runs at day 1 06:00 then every 1440 minutes
 ```
 
-## Step 2: Bells in a heap
+## Step 2: Bells in a Heap
 
 The scheduler keeps a pile of bells, one for each job attempt that's
 coming up. Each time, it needs the bell that rings soonest. You could
@@ -156,7 +156,7 @@ still to ring: ["tomorrow's register"]
 Lunch was set first but rang last, and the register beat maths because
 its bell was set first. Tomorrow's bell is still waiting.
 
-## Step 3: Who waits for whom
+## Step 3: Who Waits for Whom
 
 You can't ice a cake before it's baked. So the `ice` job says it comes
 `after` `bake`, and it waits until baking has worked.
@@ -256,7 +256,7 @@ these jobs can never start: ['chicken', 'egg']
 Breakfast isn't in the list because it waits for nothing, but the
 chicken and the egg would wait for each other forever.
 
-## Step 4: Knock again, and wait a bit longer
+## Step 4: Knock Again, and Wait a Bit Longer
 
 Jobs sometimes fail, perhaps because a website is busy or a file hasn't
 arrived yet. Often the same job works if you try again a little later.
@@ -311,7 +311,7 @@ attempt 4 failed: go home and tell someone
 Three retries means four attempts in all: the first try, then three
 more.
 
-## Step 5: Ring the bells
+## Step 5: Ring the Bells
 
 Now put it all together. `run` handles one bell. If it's the first
 attempt of a repeating job, it sets tomorrow's bell straight away, so
@@ -369,7 +369,7 @@ day 2 06:00 ice worked on attempt 1
 The eggs only had to be fetched once, so there's no egg run on day 2.
 Baking repeats every day, and the icing follows it each time.
 
-## The whole program
+## The Whole Program
 
 Here's everything together, with a demo at the bottom. Save it as
 `tiny_scheduler.py` and run `python tiny_scheduler.py`:
@@ -527,7 +527,7 @@ minutes the scheduler gave up, and `restock`, which needed that call,
 never started. On day 2 everything worked first time, and because
 `bake` and `check-orders` repeat, the whole chain ran again by itself.
 
-## Make it better
+## Make It Better
 
 Your scheduler works, but real ones have a lot more to think about. Here
 are some things to try, with the PyScheduler pages that show how it does

@@ -105,7 +105,7 @@ _cached_day = lru_cache(maxsize=DAY_CACHE_SIZE)(_compute_day)
 
 
 def _day(job: Timed, day: date, calendar: BusinessCalendar) -> tuple[Firing, ...]:
-    """Return one day's firings, memoized when the job's parts are hashable.
+    """Return one day's firings, memoised when the job's parts are hashable.
 
     Chained ``next_firing`` calls ask about the same days again and again,
     so remembering each day's answer makes them cheap.
