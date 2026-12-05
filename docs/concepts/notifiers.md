@@ -58,7 +58,8 @@ notifiers:
 ```
 
 `command` is either text (run by `/bin/sh -c`) or a list of arguments
-(run directly, no shell). The alert JSON arrives on the program's stdin.
+(run directly, no shell). The alert JSON arrives on the program's stdin;
+the program does not have to read it.
 If it exits with anything but 0 the delivery fails, and the last line it
 wrote to stderr is kept as the reason. If it is still running when the
 `timeout` ends, it and everything it started are stopped.

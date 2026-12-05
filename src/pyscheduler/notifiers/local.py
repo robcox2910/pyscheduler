@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import cast
 
 import pynet.loop
+from pynet.errors import ConnectionClosedError
 from pynet.messaging import JsonValue
 from pynet.process import Process, create_process
 
@@ -120,9 +121,14 @@ class CommandNotifier:
         stdout, stderr = process.stdout, process.stderr
 
         async def feed() -> None:
-            """Write the alert and close stdin (the command may not read it)."""
+            """Write the alert and close stdin (the command may not read it).
+
+            A command that exits without reading breaks the pipe; PyNet
+            reports that as ``ConnectionClosedError``. It is not the
+            command's failure: its exit code, from ``wait``, says how it went.
+            """
             assert process.stdin is not None  # noqa: S101
-            with contextlib.suppress(BrokenPipeError, ConnectionResetError):
+            with contextlib.suppress(ConnectionClosedError):
                 process.stdin.write(payload)
                 await process.stdin.drain()
             with contextlib.suppress(BrokenPipeError, ConnectionResetError, OSError):
