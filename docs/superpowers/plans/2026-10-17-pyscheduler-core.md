@@ -154,7 +154,7 @@ Tests mirror the layout under `tests/`.
     - an unterminated flow collection
   - `test_nested_sequence_of_mappings`: `"- a: 1\n  b: 2\n- c: 3\n"`.
 - [ ] **Step 2: Run** `uv run pytest tests/yamlish -q`. Expect: FAIL (module missing).
-- [ ] **Step 3: Implement.** Use a line-based recursive-descent reader driven by indentation, with a small tokenizer for flow collections and quoted scalars. Keep `parser.py` under 400 lines; split the flow and scalar helpers into `yamlish/_scalars.py` if it grows past that.
+- [ ] **Step 3: Implement.** Use a line-based recursive-descent reader driven by indentation, with a small tokeniser for flow collections and quoted scalars. Keep `parser.py` under 400 lines; split the flow and scalar helpers into `yamlish/_scalars.py` if it grows past that.
 - [ ] **Step 4: Run** the tests. Expect: PASS. Run ruff and pyright: clean.
 - [ ] **Step 5: Write `docs/concepts/yaml.md`** ("a recipe card with indents"; why we read everything as text first, the Norway problem). Create `mkdocs.yml` nav entries under a `Concepts` section.
 - [ ] **Step 6: Commit** `feat: add YAML-subset reader with line numbers`.
