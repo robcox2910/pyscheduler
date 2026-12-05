@@ -72,19 +72,37 @@ class TestParseArgs:
         assert "usage:" in capsys.readouterr().err
 
 
+def heavy_modules_pulled_in_by(module: str) -> list[str]:
+    """Return the ``HEAVY`` modules that importing ``module`` adds, in a fresh interpreter.
+
+    Only modules that appear *because of* the import count. Whatever the
+    interpreter already loaded at start-up is subtracted first: a ``.pth``
+    file in the environment can load some of these before any of our code
+    runs (the ``_virtualenv.pth`` that older uv and virtualenv put in every
+    environment imports ``contextlib``). That is not the minder's doing,
+    and the minder cannot avoid it.
+    """
+    probe = (
+        "import sys; before = set(sys.modules); "
+        f"import {module}; "
+        f"print(','.join(m for m in {HEAVY!r} if m in sys.modules and m not in before))"
+    )
+    found = subprocess.run(  # noqa: S603 -- our own interpreter and probe
+        [sys.executable, "-I", "-c", probe], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    return found.split(",") if found else []
+
+
 class TestLightImports:
     """The minder starts once per attempt, so it imports only what it needs."""
 
     def test_no_heavy_modules(self) -> None:
         """Importing the minder pulls in none of the slow modules."""
-        probe = (
-            "import sys, pyscheduler.minder; "
-            f"print(','.join(m for m in {HEAVY!r} if m in sys.modules))"
-        )
-        found = subprocess.run(  # noqa: S603 -- our own interpreter and probe
-            [sys.executable, "-I", "-c", probe], check=True, capture_output=True, text=True
-        ).stdout.strip()
-        assert found == ""
+        assert heavy_modules_pulled_in_by("pyscheduler.minder") == []
+
+    def test_probe_sees_a_heavy_import(self) -> None:
+        """The probe is not blind: importing ``json`` is reported."""
+        assert "json" in heavy_modules_pulled_in_by("json")
 
 
 class TestDumps:

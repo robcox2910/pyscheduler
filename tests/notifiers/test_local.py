@@ -2,6 +2,7 @@
 
 import json
 import os
+import select
 import time
 from collections.abc import Mapping
 from pathlib import Path
@@ -18,7 +19,11 @@ from pyscheduler.notifiers.local import CommandNotifier, LogNotifier
 ALERT: Mapping[str, JsonValue] = {"alert_id": "load.20261017.1:failed:1", "message": "load failed"}
 OTHER: Mapping[str, JsonValue] = {"alert_id": "load.20261017.2:failed:2", "message": "again"}
 EXIT_CODE = 3
+BIGGER_THAN_A_PIPE = 1024 * 1024
 TIMEOUT_LIMIT_SECONDS = 3.0
+START_LIMIT_SECONDS = 5.0
+GONE_LIMIT_SECONDS = 5.0
+POLL_SECONDS = 0.02
 
 
 def load_notifier(tmp_path: Path, body: str) -> NotifierDef:
@@ -36,6 +41,56 @@ def build(tmp_path: Path, body: str) -> CommandNotifier | LogNotifier:
     notifier = build_notifier(definition, config.settings)
     assert isinstance(notifier, CommandNotifier | LogNotifier)
     return notifier
+
+
+class GroupWitness:
+    """Tell whether a command and everything it started have died.
+
+    The command opens a FIFO for writing as fd 3 before it starts a
+    background ``sleep`` and a foreground one, so all three hold it. The
+    test holds the read end: it sees end-of-file only once every one of
+    them has exited, because a process drops its fds the moment it dies.
+
+    Asking the process table instead (``os.killpg(pgid, 0)``) is not
+    enough: killed children stay there as zombies until their new parent
+    reaps them. Orphans go to PID 1 (or a subreaper), and how soon that
+    happens is up to the machine -- some container inits take a second or
+    more, and a container whose PID 1 never reaps keeps them for ever.
+    """
+
+    def __init__(self, tmp_path: Path) -> None:
+        """Make the FIFO and the marker file the command will create."""
+        self._fifo = tmp_path / "witness.fifo"
+        self._ready = tmp_path / "ready"
+        os.mkfifo(self._fifo)
+        self._fd = -1
+
+    @property
+    def command(self) -> str:
+        """Return the shell text for a command that leaves a child running."""
+        return f"exec 3> {self._fifo}; touch {self._ready}; sleep 30 & sleep 30"
+
+    def __enter__(self) -> GroupWitness:
+        """Open the read end, so the command's open for writing does not block."""
+        self._fd = os.open(self._fifo, os.O_RDONLY | os.O_NONBLOCK)
+        return self
+
+    def __exit__(self, *_exc: object) -> None:
+        """Close the read end."""
+        os.close(self._fd)
+
+    def started(self) -> bool:
+        """Return whether the command has opened the FIFO (and so is running)."""
+        return self._ready.exists()
+
+    def all_gone(self) -> bool:
+        """Return whether every writer has gone within ``GONE_LIMIT_SECONDS``."""
+        deadline = time.monotonic() + GONE_LIMIT_SECONDS
+        while (left := deadline - time.monotonic()) > 0:
+            readable, _, _ = select.select([self._fd], [], [], left)
+            if readable and os.read(self._fd, 1) == b"":
+                return True
+        return False
 
 
 class TestLogNotifier:
@@ -85,6 +140,19 @@ class TestCommandNotifier:
         assert f"exited {EXIT_CODE}" in str(caught.value)
         assert "boom" in str(caught.value)
 
+    def test_command_notifier_that_ignores_stdin_reports_its_exit(self, tmp_path: Path) -> None:
+        """A command that exits without reading the alert still reports its own exit code.
+
+        The alert is bigger than a pipe holds, so the write is still going
+        when the command exits and the pipe breaks -- every time, however
+        busy the machine. That broken pipe is not the failure to report.
+        """
+        notifier = build(tmp_path, "{type: command, command: 'echo boom >&2; exit 3'}")
+        big = {**ALERT, "message": "x" * BIGGER_THAN_A_PIPE}
+        with pytest.raises(NotifyError) as caught:
+            pynet.loop.run(notifier.send(big))
+        assert str(caught.value) == f"command exited {EXIT_CODE}: boom"
+
     def test_command_notifier_missing_program(self, tmp_path: Path) -> None:
         """A program that does not exist is a failed send."""
         notifier = build(tmp_path, f"{{type: command, command: [{tmp_path}/nope]}}")
@@ -93,47 +161,33 @@ class TestCommandNotifier:
 
     def test_command_notifier_timeout_kills_group(self, tmp_path: Path) -> None:
         """A slow command is killed with its children when the timeout passes."""
-        pid_file = tmp_path / "pgid"
-        command = f"echo $$$$ > {pid_file}; sleep 30 & sleep 30"
-        notifier = build(tmp_path, f"{{type: command, timeout: 1s, command: '{command}'}}")
-        started = time.monotonic()
-        with pytest.raises(NotifyError) as caught:
-            pynet.loop.run(notifier.send(ALERT))
-        assert str(caught.value) == "command timed out after 1s"
-        assert time.monotonic() - started < TIMEOUT_LIMIT_SECONDS
-        pgid = int(pid_file.read_text(encoding="utf-8"))
-        deadline = time.monotonic() + 1.0
-        while time.monotonic() < deadline:
-            try:
-                os.killpg(pgid, 0)
-            except ProcessLookupError, PermissionError:  # macOS: EPERM for a zombie-only group
-                return
-            time.sleep(0.02)
-        pytest.fail("a child of the command is still alive")
+        with GroupWitness(tmp_path) as witness:
+            notifier = build(
+                tmp_path, f"{{type: command, timeout: 1s, command: '{witness.command}'}}"
+            )
+            started = time.monotonic()
+            with pytest.raises(NotifyError) as caught:
+                pynet.loop.run(notifier.send(ALERT))
+            assert str(caught.value) == "command timed out after 1s"
+            assert time.monotonic() - started < TIMEOUT_LIMIT_SECONDS
+            assert witness.started()
+            assert witness.all_gone(), "a child of the command is still alive"
 
     def test_command_notifier_cancel_kills_group(self, tmp_path: Path) -> None:
         """Cancelling a send kills the command and everything it started."""
-        pid_file = tmp_path / "pgid"
-        command = f"echo $$$$ > {pid_file}; sleep 30 & sleep 30"
-        notifier = build(tmp_path, f"{{type: command, command: '{command}'}}")
+        with GroupWitness(tmp_path) as witness:
+            notifier = build(tmp_path, f"{{type: command, command: '{witness.command}'}}")
 
-        async def main() -> None:
-            """Start a send, wait for the command to run, then cancel it."""
-            task = pynet.loop.spawn(notifier.send(ALERT), name="send")
-            deadline = time.monotonic() + 2.0
-            while not pid_file.exists() and time.monotonic() < deadline:
-                await pynet.loop.sleep(0.02)
-            task.cancel()
-            with pytest.raises(pynet.loop.Cancelled):
-                await task
+            async def main() -> None:
+                """Start a send, wait for the command to run, then cancel it."""
+                task = pynet.loop.spawn(notifier.send(ALERT), name="send")
+                deadline = time.monotonic() + START_LIMIT_SECONDS
+                while not witness.started() and time.monotonic() < deadline:
+                    await pynet.loop.sleep(POLL_SECONDS)
+                task.cancel()
+                with pytest.raises(pynet.loop.Cancelled):
+                    await task
 
-        pynet.loop.run(main())
-        pgid = int(pid_file.read_text(encoding="utf-8"))
-        deadline = time.monotonic() + 1.0
-        while time.monotonic() < deadline:
-            try:
-                os.killpg(pgid, 0)
-            except ProcessLookupError, PermissionError:  # macOS: EPERM for a zombie-only group
-                return
-            time.sleep(0.02)
-        pytest.fail("a child of the command is still alive")
+            pynet.loop.run(main())
+            assert witness.started()
+            assert witness.all_gone(), "a child of the command is still alive"
