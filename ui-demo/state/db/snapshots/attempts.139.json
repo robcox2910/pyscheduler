@@ -1,0 +1,632 @@
+{
+  "name": "attempts",
+  "schema": {
+    "columns": [
+      {
+        "name": "run_id",
+        "data_type": "TEXT",
+        "not_null": true
+      },
+      {
+        "name": "attempt",
+        "data_type": "INTEGER",
+        "not_null": true
+      },
+      {
+        "name": "started_at",
+        "data_type": "TIMESTAMP",
+        "not_null": true
+      },
+      {
+        "name": "ended_at",
+        "data_type": "TIMESTAMP"
+      },
+      {
+        "name": "exit_code",
+        "data_type": "INTEGER"
+      },
+      {
+        "name": "signal",
+        "data_type": "INTEGER"
+      },
+      {
+        "name": "outcome",
+        "data_type": "TEXT"
+      },
+      {
+        "name": "pid",
+        "data_type": "INTEGER"
+      },
+      {
+        "name": "stdout_path",
+        "data_type": "TEXT",
+        "not_null": true
+      },
+      {
+        "name": "stderr_path",
+        "data_type": "TEXT",
+        "not_null": true
+      },
+      {
+        "name": "status_path",
+        "data_type": "TEXT",
+        "not_null": true
+      },
+      {
+        "name": "reason",
+        "data_type": "TEXT",
+        "not_null": true
+      }
+    ]
+  },
+  "next_id": 34,
+  "indexes": [
+    {
+      "name": "attempts_run_id",
+      "column": "run_id"
+    }
+  ],
+  "records": [
+    {
+      "record_id": 1,
+      "data": {
+        "run_id": "extract.2026-12-03.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:57.778397Z",
+        "ended_at": "2026-12-05T18:13:58.016805Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31771,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/extract/2026-12-03/extract.2026-12-03.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/extract/2026-12-03/extract.2026-12-03.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/extract.2026-12-03.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 2,
+      "data": {
+        "run_id": "fetch-rates.2026-12-03.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:57.794601Z",
+        "ended_at": "2026-12-05T18:13:57.864096Z",
+        "exit_code": 1,
+        "signal": null,
+        "outcome": "failed",
+        "pid": 31772,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/fetch-rates/2026-12-03/fetch-rates.2026-12-03.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/fetch-rates/2026-12-03/fetch-rates.2026-12-03.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/fetch-rates.2026-12-03.1.1.json",
+        "reason": "exit 1"
+      }
+    },
+    {
+      "record_id": 3,
+      "data": {
+        "run_id": "inbox.2026-12-03.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:57.803665Z",
+        "ended_at": "2026-12-05T18:13:57.817417Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": null,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/inbox/2026-12-03/inbox.2026-12-03.1.1.out",
+        "stderr_path": "",
+        "status_path": "",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 4,
+      "data": {
+        "run_id": "payments-export.2026-12-03.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:57.809823Z",
+        "ended_at": "2026-12-05T18:13:57.923434Z",
+        "exit_code": 1,
+        "signal": null,
+        "outcome": "failed",
+        "pid": 31773,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/payments-export/2026-12-03/payments-export.2026-12-03.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/payments-export/2026-12-03/payments-export.2026-12-03.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/payments-export.2026-12-03.1.1.json",
+        "reason": "exit 1"
+      }
+    },
+    {
+      "record_id": 5,
+      "data": {
+        "run_id": "parse-prices.2026-12-03.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:57.829670Z",
+        "ended_at": "2026-12-05T18:13:58.060074Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31774,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/parse-prices/2026-12-03/parse-prices.2026-12-03.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/parse-prices/2026-12-03/parse-prices.2026-12-03.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/parse-prices.2026-12-03.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 6,
+      "data": {
+        "run_id": "inbox.2026-12-04.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:57.847588Z",
+        "ended_at": "2026-12-05T18:13:57.877582Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": null,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/inbox/2026-12-04/inbox.2026-12-04.1.1.out",
+        "stderr_path": "",
+        "status_path": "",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 7,
+      "data": {
+        "run_id": "fetch-rates.2026-12-04.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:57.890288Z",
+        "ended_at": "2026-12-05T18:13:57.984521Z",
+        "exit_code": 1,
+        "signal": null,
+        "outcome": "failed",
+        "pid": 31777,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/fetch-rates/2026-12-04/fetch-rates.2026-12-04.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/fetch-rates/2026-12-04/fetch-rates.2026-12-04.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/fetch-rates.2026-12-04.1.1.json",
+        "reason": "exit 1"
+      }
+    },
+    {
+      "record_id": 8,
+      "data": {
+        "run_id": "inbox.2026-12-05.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:57.896140Z",
+        "ended_at": "2026-12-05T18:13:57.906126Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": null,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/inbox/2026-12-05/inbox.2026-12-05.1.1.out",
+        "stderr_path": "",
+        "status_path": "",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 9,
+      "data": {
+        "run_id": "housekeeping.2026-12-03.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:57.913510Z",
+        "ended_at": "2026-12-05T18:13:58.093544Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31780,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/housekeeping/2026-12-03/housekeeping.2026-12-03.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/housekeeping/2026-12-03/housekeeping.2026-12-03.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/housekeeping.2026-12-03.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 10,
+      "data": {
+        "run_id": "payments-export.2026-12-04.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:57.953815Z",
+        "ended_at": "2026-12-05T18:13:58.030504Z",
+        "exit_code": 1,
+        "signal": null,
+        "outcome": "failed",
+        "pid": 31786,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/payments-export/2026-12-04/payments-export.2026-12-04.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/payments-export/2026-12-04/payments-export.2026-12-04.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/payments-export.2026-12-04.1.1.json",
+        "reason": "exit 1"
+      }
+    },
+    {
+      "record_id": 11,
+      "data": {
+        "run_id": "payments-cleanup.2026-12-03.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:57.954024Z",
+        "ended_at": "2026-12-05T18:13:58.174836Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31789,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/payments-cleanup/2026-12-03/payments-cleanup.2026-12-03.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/payments-cleanup/2026-12-03/payments-cleanup.2026-12-03.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/payments-cleanup.2026-12-03.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 12,
+      "data": {
+        "run_id": "transform.2026-12-03.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.047428Z",
+        "ended_at": "2026-12-05T18:13:58.210034Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31791,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/transform/2026-12-03/transform.2026-12-03.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/transform/2026-12-03/transform.2026-12-03.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/transform.2026-12-03.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 13,
+      "data": {
+        "run_id": "extract.2026-12-04.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.047657Z",
+        "ended_at": "2026-12-05T18:13:58.281608Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31794,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/extract/2026-12-04/extract.2026-12-04.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/extract/2026-12-04/extract.2026-12-04.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/extract.2026-12-04.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 14,
+      "data": {
+        "run_id": "payments-export.2026-12-05.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.054125Z",
+        "ended_at": "2026-12-05T18:13:58.180608Z",
+        "exit_code": 1,
+        "signal": null,
+        "outcome": "failed",
+        "pid": 31795,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/payments-export/2026-12-05/payments-export.2026-12-05.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/payments-export/2026-12-05/payments-export.2026-12-05.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/payments-export.2026-12-05.1.1.json",
+        "reason": "exit 1"
+      }
+    },
+    {
+      "record_id": 15,
+      "data": {
+        "run_id": "parse-prices.2026-12-04.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.122062Z",
+        "ended_at": "2026-12-05T18:13:58.316996Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31798,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/parse-prices/2026-12-04/parse-prices.2026-12-04.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/parse-prices/2026-12-04/parse-prices.2026-12-04.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/parse-prices.2026-12-04.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 16,
+      "data": {
+        "run_id": "housekeeping.2026-12-04.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.135951Z",
+        "ended_at": "2026-12-05T18:13:58.335993Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31799,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/housekeeping/2026-12-04/housekeeping.2026-12-04.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/housekeeping/2026-12-04/housekeeping.2026-12-04.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/housekeeping.2026-12-04.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 17,
+      "data": {
+        "run_id": "payments-cleanup.2026-12-04.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.205687Z",
+        "ended_at": "2026-12-05T18:13:58.433568Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31807,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/payments-cleanup/2026-12-04/payments-cleanup.2026-12-04.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/payments-cleanup/2026-12-04/payments-cleanup.2026-12-04.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/payments-cleanup.2026-12-04.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 18,
+      "data": {
+        "run_id": "transform.2026-12-04.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.305594Z",
+        "ended_at": "2026-12-05T18:13:58.493686Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31808,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/transform/2026-12-04/transform.2026-12-04.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/transform/2026-12-04/transform.2026-12-04.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/transform.2026-12-04.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 19,
+      "data": {
+        "run_id": "extract.2026-12-05.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.305811Z",
+        "ended_at": "2026-12-05T18:13:58.494333Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31809,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/extract/2026-12-05/extract.2026-12-05.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/extract/2026-12-05/extract.2026-12-05.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/extract.2026-12-05.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 20,
+      "data": {
+        "run_id": "parse-prices.2026-12-05.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.342329Z",
+        "ended_at": "2026-12-05T18:13:58.522347Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31812,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/parse-prices/2026-12-05/parse-prices.2026-12-05.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/parse-prices/2026-12-05/parse-prices.2026-12-05.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/parse-prices.2026-12-05.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 21,
+      "data": {
+        "run_id": "housekeeping.2026-12-05.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.381942Z",
+        "ended_at": "2026-12-05T18:13:58.567937Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31817,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/housekeeping/2026-12-05/housekeeping.2026-12-05.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/housekeeping/2026-12-05/housekeeping.2026-12-05.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/housekeeping.2026-12-05.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 22,
+      "data": {
+        "run_id": "payments-cleanup.2026-12-05.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.464120Z",
+        "ended_at": "2026-12-05T18:13:58.657570Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31822,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/payments-cleanup/2026-12-05/payments-cleanup.2026-12-05.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/payments-cleanup/2026-12-05/payments-cleanup.2026-12-05.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/payments-cleanup.2026-12-05.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 23,
+      "data": {
+        "run_id": "transform.2026-12-05.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.513766Z",
+        "ended_at": "2026-12-05T18:13:58.691663Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31823,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/transform/2026-12-05/transform.2026-12-05.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/transform/2026-12-05/transform.2026-12-05.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/transform.2026-12-05.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 24,
+      "data": {
+        "run_id": "fetch-rates.2026-12-03.1",
+        "attempt": 2,
+        "started_at": "2026-12-05T18:13:58.885794Z",
+        "ended_at": "2026-12-05T18:13:58.938799Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31832,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/fetch-rates/2026-12-03/fetch-rates.2026-12-03.1.2.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/fetch-rates/2026-12-03/fetch-rates.2026-12-03.1.2.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/fetch-rates.2026-12-03.1.2.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 25,
+      "data": {
+        "run_id": "load.2026-12-03.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.953828Z",
+        "ended_at": "2026-12-05T18:13:59.147020Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31834,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/load/2026-12-03/load.2026-12-03.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/load/2026-12-03/load.2026-12-03.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/load.2026-12-03.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 26,
+      "data": {
+        "run_id": "fetch-rates.2026-12-05.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:58.954096Z",
+        "ended_at": "2026-12-05T18:13:59.050197Z",
+        "exit_code": 1,
+        "signal": null,
+        "outcome": "failed",
+        "pid": 31835,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/fetch-rates/2026-12-05/fetch-rates.2026-12-05.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/fetch-rates/2026-12-05/fetch-rates.2026-12-05.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/fetch-rates.2026-12-05.1.1.json",
+        "reason": "exit 1"
+      }
+    },
+    {
+      "record_id": 27,
+      "data": {
+        "run_id": "report.2026-12-03.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:13:59.167249Z",
+        "ended_at": "2026-12-05T18:13:59.229317Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31840,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/report/2026-12-03/report.2026-12-03.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/report/2026-12-03/report.2026-12-03.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/report.2026-12-03.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 28,
+      "data": {
+        "run_id": "fetch-rates.2026-12-05.1",
+        "attempt": 2,
+        "started_at": "2026-12-05T18:14:00.073613Z",
+        "ended_at": "2026-12-05T18:14:00.134883Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31842,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/fetch-rates/2026-12-05/fetch-rates.2026-12-05.1.2.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/fetch-rates/2026-12-05/fetch-rates.2026-12-05.1.2.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/fetch-rates.2026-12-05.1.2.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 29,
+      "data": {
+        "run_id": "load.2026-12-05.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:14:00.150597Z",
+        "ended_at": "2026-12-05T18:14:00.333493Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31846,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/load/2026-12-05/load.2026-12-05.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/load/2026-12-05/load.2026-12-05.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/load.2026-12-05.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 30,
+      "data": {
+        "run_id": "fetch-rates.2026-12-04.1",
+        "attempt": 2,
+        "started_at": "2026-12-05T18:14:00.150820Z",
+        "ended_at": "2026-12-05T18:14:00.231024Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31847,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/fetch-rates/2026-12-04/fetch-rates.2026-12-04.1.2.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/fetch-rates/2026-12-04/fetch-rates.2026-12-04.1.2.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/fetch-rates.2026-12-04.1.2.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 31,
+      "data": {
+        "run_id": "load.2026-12-04.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:14:00.356691Z",
+        "ended_at": "2026-12-05T18:14:00.559740Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31851,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/load/2026-12-04/load.2026-12-04.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/load/2026-12-04/load.2026-12-04.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/load.2026-12-04.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 32,
+      "data": {
+        "run_id": "report.2026-12-05.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:14:00.357066Z",
+        "ended_at": "2026-12-05T18:14:00.455142Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31852,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/report/2026-12-05/report.2026-12-05.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/report/2026-12-05/report.2026-12-05.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/report.2026-12-05.1.1.json",
+        "reason": ""
+      }
+    },
+    {
+      "record_id": 33,
+      "data": {
+        "run_id": "report.2026-12-04.1",
+        "attempt": 1,
+        "started_at": "2026-12-05T18:14:00.581779Z",
+        "ended_at": "2026-12-05T18:14:00.645341Z",
+        "exit_code": 0,
+        "signal": null,
+        "outcome": "succeeded",
+        "pid": 31856,
+        "stdout_path": "/home/claude/pyscheduler/ui-demo/logs/report/2026-12-04/report.2026-12-04.1.1.out",
+        "stderr_path": "/home/claude/pyscheduler/ui-demo/logs/report/2026-12-04/report.2026-12-04.1.1.err",
+        "status_path": "/home/claude/pyscheduler/ui-demo/state/status/report.2026-12-04.1.1.json",
+        "reason": ""
+      }
+    }
+  ]
+}

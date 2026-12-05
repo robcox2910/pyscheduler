@@ -33,12 +33,13 @@ small tasks that each wait for something:
    bell"         end"          end"           trip"
 ```
 
-- The **firing task** keeps every job's next firing in a heap (the
-  earliest on top), sleeps until the top one is due, creates its runs,
+- The **firing task** keeps every job's next firing in a heap (a pile
+  that always keeps the earliest one on top), sleeps until the top one is due, creates its runs,
   and goes back to sleep.
-- One **attempt task** per running attempt waits for its process to
-  end. Thousands of them cost almost nothing while they wait.
-- The **store writer** carries changes to disk in groups (see
+- One **attempt task** per running attempt waits for its process (the
+  job's program, running on its own) to end. Thousands of them cost almost nothing while they wait.
+- The **store writer** carries changes to disk in groups. The store is
+  the scheduler's notebook on disk, where every run is written down (see
   [Group Commit](group-commit.md)).
 
 The waiter must never stand still for long, so slow work (starting a
@@ -55,7 +56,8 @@ the same rule, called **write-ahead**:
 1. change the run in memory (so the rest of the engine sees it at once
    and never starts the same run twice);
 2. wait for the store to say the change is safe on disk;
-3. only then show it to the API, tell subscribers, and act (for
+3. only then show it to the API (the way other programs ask the
+   scheduler questions, see [The HTTP API](http-api.md)), tell subscribers, and act (for
    example, start the process).
 
 If the computer crashes in the middle, the store never shows a run as

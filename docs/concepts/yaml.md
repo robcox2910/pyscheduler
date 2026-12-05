@@ -18,7 +18,8 @@ Pancakes
 `flour` and `milk` are indented under `Pancakes`, so they are part of it.
 `mix` and `fry` are indented under `steps`, so they are the steps.
 
-YAML is exactly that. PyScheduler's job files are written in it, so
+YAML is exactly that. (The name is a programmers' joke: it stands for
+"YAML Ain't Markup Language".) PyScheduler's job files are written in it, so
 learning to read a recipe card means you can read a job file.
 
 ## The Pieces
@@ -51,7 +52,7 @@ Here is a classic trap. In many YAML readers, this list of country codes:
 ```
 
 gives you `GB`, **`False`** and `SE`. The reader decided that `NO` means
-"no", so it turned it into a boolean. People call this the **Norway
+"no", so it turned it into a boolean (a true-or-false value). People call this the **Norway
 problem**. Likewise `08:00` can turn into a number of minutes, and `1e3`
 into `1000.0`.
 

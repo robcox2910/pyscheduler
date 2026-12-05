@@ -1,0 +1,682 @@
+{
+  "name": "runs",
+  "schema": {
+    "columns": [
+      {
+        "name": "run_id",
+        "data_type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "job",
+        "data_type": "TEXT",
+        "not_null": true
+      },
+      {
+        "name": "run_date",
+        "data_type": "DATE",
+        "not_null": true
+      },
+      {
+        "name": "scheduled_at",
+        "data_type": "TIMESTAMP",
+        "not_null": true
+      },
+      {
+        "name": "state",
+        "data_type": "TEXT",
+        "not_null": true
+      },
+      {
+        "name": "reason",
+        "data_type": "TEXT",
+        "not_null": true
+      },
+      {
+        "name": "attempt",
+        "data_type": "INTEGER",
+        "not_null": true
+      },
+      {
+        "name": "rerun",
+        "data_type": "INTEGER",
+        "not_null": true
+      },
+      {
+        "name": "trigger",
+        "data_type": "TEXT",
+        "not_null": true
+      },
+      {
+        "name": "config_version",
+        "data_type": "INTEGER",
+        "not_null": true
+      },
+      {
+        "name": "created_at",
+        "data_type": "TIMESTAMP",
+        "not_null": true
+      },
+      {
+        "name": "updated_at",
+        "data_type": "TIMESTAMP",
+        "not_null": true
+      },
+      {
+        "name": "held_from",
+        "data_type": "TEXT"
+      }
+    ]
+  },
+  "next_id": 34,
+  "indexes": [
+    {
+      "name": "runs_job",
+      "column": "job"
+    },
+    {
+      "name": "runs_run_date",
+      "column": "run_date"
+    },
+    {
+      "name": "runs_state",
+      "column": "state"
+    }
+  ],
+  "records": [
+    {
+      "record_id": 1,
+      "data": {
+        "run_id": "extract.2026-12-03.1",
+        "job": "extract",
+        "run_date": "2026-12-03",
+        "scheduled_at": "2026-12-05T18:13:57.777872Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "manual",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.777879Z",
+        "updated_at": "2026-12-05T18:13:58.040761Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 2,
+      "data": {
+        "run_id": "transform.2026-12-03.1",
+        "job": "transform",
+        "run_date": "2026-12-03",
+        "scheduled_at": "2026-12-05T18:13:57.777872Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.777989Z",
+        "updated_at": "2026-12-05T18:13:58.245515Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 3,
+      "data": {
+        "run_id": "load.2026-12-03.1",
+        "job": "load",
+        "run_date": "2026-12-03",
+        "scheduled_at": "2026-12-05T18:13:57.777872Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.778061Z",
+        "updated_at": "2026-12-05T18:13:59.159127Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 4,
+      "data": {
+        "run_id": "report.2026-12-03.1",
+        "job": "report",
+        "run_date": "2026-12-03",
+        "scheduled_at": "2026-12-05T18:13:57.777872Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.778099Z",
+        "updated_at": "2026-12-05T18:13:59.241649Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 5,
+      "data": {
+        "run_id": "fetch-rates.2026-12-03.1",
+        "job": "fetch-rates",
+        "run_date": "2026-12-03",
+        "scheduled_at": "2026-12-05T18:13:57.794369Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 2,
+        "rerun": 0,
+        "trigger": "manual",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.794373Z",
+        "updated_at": "2026-12-05T18:13:58.949335Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 6,
+      "data": {
+        "run_id": "inbox.2026-12-03.1",
+        "job": "inbox",
+        "run_date": "2026-12-03",
+        "scheduled_at": "2026-12-05T18:13:57.800854Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "manual",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.800857Z",
+        "updated_at": "2026-12-05T18:13:57.817567Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 7,
+      "data": {
+        "run_id": "parse-prices.2026-12-03.1",
+        "job": "parse-prices",
+        "run_date": "2026-12-03",
+        "scheduled_at": "2026-12-05T18:13:57.800854Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.800903Z",
+        "updated_at": "2026-12-05T18:13:58.103871Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 8,
+      "data": {
+        "run_id": "payments-export.2026-12-03.1",
+        "job": "payments-export",
+        "run_date": "2026-12-03",
+        "scheduled_at": "2026-12-05T18:13:57.809635Z",
+        "state": "failed",
+        "reason": "exit 1",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "manual",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.809637Z",
+        "updated_at": "2026-12-05T18:13:57.946462Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 9,
+      "data": {
+        "run_id": "payments-cleanup.2026-12-03.1",
+        "job": "payments-cleanup",
+        "run_date": "2026-12-03",
+        "scheduled_at": "2026-12-05T18:13:57.809635Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.809678Z",
+        "updated_at": "2026-12-05T18:13:58.201481Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 10,
+      "data": {
+        "run_id": "payments-notify.2026-12-03.1",
+        "job": "payments-notify",
+        "run_date": "2026-12-03",
+        "scheduled_at": "2026-12-05T18:13:57.809635Z",
+        "state": "blocked",
+        "reason": "blocked: payments-export (2026-12-03) failed",
+        "attempt": 0,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.809695Z",
+        "updated_at": "2026-12-05T18:13:57.953747Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 11,
+      "data": {
+        "run_id": "extract.2026-12-04.1",
+        "job": "extract",
+        "run_date": "2026-12-04",
+        "scheduled_at": "2026-12-05T18:13:57.823291Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "manual",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.823293Z",
+        "updated_at": "2026-12-05T18:13:58.301081Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 12,
+      "data": {
+        "run_id": "transform.2026-12-04.1",
+        "job": "transform",
+        "run_date": "2026-12-04",
+        "scheduled_at": "2026-12-05T18:13:57.823291Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.823335Z",
+        "updated_at": "2026-12-05T18:13:58.505117Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 13,
+      "data": {
+        "run_id": "load.2026-12-04.1",
+        "job": "load",
+        "run_date": "2026-12-04",
+        "scheduled_at": "2026-12-05T18:13:57.823291Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.823353Z",
+        "updated_at": "2026-12-05T18:14:00.577944Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 14,
+      "data": {
+        "run_id": "report.2026-12-04.1",
+        "job": "report",
+        "run_date": "2026-12-04",
+        "scheduled_at": "2026-12-05T18:13:57.823291Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.823365Z",
+        "updated_at": "2026-12-05T18:14:00.660197Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 15,
+      "data": {
+        "run_id": "fetch-rates.2026-12-04.1",
+        "job": "fetch-rates",
+        "run_date": "2026-12-04",
+        "scheduled_at": "2026-12-05T18:13:57.841616Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 2,
+        "rerun": 0,
+        "trigger": "manual",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.841618Z",
+        "updated_at": "2026-12-05T18:14:00.241745Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 16,
+      "data": {
+        "run_id": "inbox.2026-12-04.1",
+        "job": "inbox",
+        "run_date": "2026-12-04",
+        "scheduled_at": "2026-12-05T18:13:57.845515Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "manual",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.845516Z",
+        "updated_at": "2026-12-05T18:13:57.877664Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 17,
+      "data": {
+        "run_id": "parse-prices.2026-12-04.1",
+        "job": "parse-prices",
+        "run_date": "2026-12-04",
+        "scheduled_at": "2026-12-05T18:13:57.845515Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.845556Z",
+        "updated_at": "2026-12-05T18:13:58.331554Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 18,
+      "data": {
+        "run_id": "payments-export.2026-12-04.1",
+        "job": "payments-export",
+        "run_date": "2026-12-04",
+        "scheduled_at": "2026-12-05T18:13:57.875062Z",
+        "state": "failed",
+        "reason": "exit 1",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "manual",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.875064Z",
+        "updated_at": "2026-12-05T18:13:58.040910Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 19,
+      "data": {
+        "run_id": "payments-cleanup.2026-12-04.1",
+        "job": "payments-cleanup",
+        "run_date": "2026-12-04",
+        "scheduled_at": "2026-12-05T18:13:57.875062Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.875107Z",
+        "updated_at": "2026-12-05T18:13:58.458255Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 20,
+      "data": {
+        "run_id": "payments-notify.2026-12-04.1",
+        "job": "payments-notify",
+        "run_date": "2026-12-04",
+        "scheduled_at": "2026-12-05T18:13:57.875062Z",
+        "state": "blocked",
+        "reason": "blocked: payments-export (2026-12-04) failed",
+        "attempt": 0,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.875123Z",
+        "updated_at": "2026-12-05T18:13:58.054061Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 21,
+      "data": {
+        "run_id": "extract.2026-12-05.1",
+        "job": "extract",
+        "run_date": "2026-12-05",
+        "scheduled_at": "2026-12-05T18:13:57.882777Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "manual",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.882780Z",
+        "updated_at": "2026-12-05T18:13:58.504602Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 22,
+      "data": {
+        "run_id": "transform.2026-12-05.1",
+        "job": "transform",
+        "run_date": "2026-12-05",
+        "scheduled_at": "2026-12-05T18:13:57.882777Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.882821Z",
+        "updated_at": "2026-12-05T18:13:58.706709Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 23,
+      "data": {
+        "run_id": "load.2026-12-05.1",
+        "job": "load",
+        "run_date": "2026-12-05",
+        "scheduled_at": "2026-12-05T18:13:57.882777Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.882839Z",
+        "updated_at": "2026-12-05T18:14:00.351441Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 24,
+      "data": {
+        "run_id": "report.2026-12-05.1",
+        "job": "report",
+        "run_date": "2026-12-05",
+        "scheduled_at": "2026-12-05T18:13:57.882777Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.882852Z",
+        "updated_at": "2026-12-05T18:14:00.465819Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 25,
+      "data": {
+        "run_id": "fetch-rates.2026-12-05.1",
+        "job": "fetch-rates",
+        "run_date": "2026-12-05",
+        "scheduled_at": "2026-12-05T18:13:57.890110Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 2,
+        "rerun": 0,
+        "trigger": "manual",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.890113Z",
+        "updated_at": "2026-12-05T18:14:00.145200Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 26,
+      "data": {
+        "run_id": "inbox.2026-12-05.1",
+        "job": "inbox",
+        "run_date": "2026-12-05",
+        "scheduled_at": "2026-12-05T18:13:57.894337Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "manual",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.894338Z",
+        "updated_at": "2026-12-05T18:13:57.906187Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 27,
+      "data": {
+        "run_id": "parse-prices.2026-12-05.1",
+        "job": "parse-prices",
+        "run_date": "2026-12-05",
+        "scheduled_at": "2026-12-05T18:13:57.894337Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.894380Z",
+        "updated_at": "2026-12-05T18:13:58.546087Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 28,
+      "data": {
+        "run_id": "payments-export.2026-12-05.1",
+        "job": "payments-export",
+        "run_date": "2026-12-05",
+        "scheduled_at": "2026-12-05T18:13:57.902813Z",
+        "state": "failed",
+        "reason": "exit 1",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "manual",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.902814Z",
+        "updated_at": "2026-12-05T18:13:58.202022Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 29,
+      "data": {
+        "run_id": "payments-cleanup.2026-12-05.1",
+        "job": "payments-cleanup",
+        "run_date": "2026-12-05",
+        "scheduled_at": "2026-12-05T18:13:57.902813Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.902852Z",
+        "updated_at": "2026-12-05T18:13:58.682775Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 30,
+      "data": {
+        "run_id": "payments-notify.2026-12-05.1",
+        "job": "payments-notify",
+        "run_date": "2026-12-05",
+        "scheduled_at": "2026-12-05T18:13:57.902813Z",
+        "state": "blocked",
+        "reason": "blocked: payments-export (2026-12-05) failed",
+        "attempt": 0,
+        "rerun": 0,
+        "trigger": "dependency",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.902868Z",
+        "updated_at": "2026-12-05T18:13:58.221654Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 31,
+      "data": {
+        "run_id": "housekeeping.2026-12-03.1",
+        "job": "housekeeping",
+        "run_date": "2026-12-03",
+        "scheduled_at": "2026-12-03T03:00:00Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "backfill",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.910790Z",
+        "updated_at": "2026-12-05T18:13:58.109077Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 32,
+      "data": {
+        "run_id": "housekeeping.2026-12-04.1",
+        "job": "housekeeping",
+        "run_date": "2026-12-04",
+        "scheduled_at": "2026-12-04T03:00:00Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "backfill",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.910885Z",
+        "updated_at": "2026-12-05T18:13:58.373860Z",
+        "held_from": null
+      }
+    },
+    {
+      "record_id": 33,
+      "data": {
+        "run_id": "housekeeping.2026-12-05.1",
+        "job": "housekeeping",
+        "run_date": "2026-12-05",
+        "scheduled_at": "2026-12-05T03:00:00Z",
+        "state": "succeeded",
+        "reason": "",
+        "attempt": 1,
+        "rerun": 0,
+        "trigger": "backfill",
+        "config_version": 1,
+        "created_at": "2026-12-05T18:13:57.910938Z",
+        "updated_at": "2026-12-05T18:13:58.591235Z",
+        "held_from": null
+      }
+    }
+  ]
+}

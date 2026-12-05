@@ -1,0 +1,157 @@
+{
+  "name": "alerts",
+  "schema": {
+    "columns": [
+      {
+        "name": "alert_id",
+        "data_type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "kind",
+        "data_type": "TEXT",
+        "not_null": true
+      },
+      {
+        "name": "run_id",
+        "data_type": "TEXT"
+      },
+      {
+        "name": "job",
+        "data_type": "TEXT"
+      },
+      {
+        "name": "run_date",
+        "data_type": "DATE"
+      },
+      {
+        "name": "attempt",
+        "data_type": "INTEGER",
+        "not_null": true
+      },
+      {
+        "name": "criticality",
+        "data_type": "TEXT",
+        "not_null": true
+      },
+      {
+        "name": "raised_at",
+        "data_type": "TIMESTAMP",
+        "not_null": true
+      },
+      {
+        "name": "message",
+        "data_type": "TEXT",
+        "not_null": true
+      },
+      {
+        "name": "detail",
+        "data_type": "TEXT",
+        "not_null": true
+      }
+    ]
+  },
+  "next_id": 7,
+  "indexes": [
+    {
+      "name": "alerts_run_id",
+      "column": "run_id"
+    },
+    {
+      "name": "alerts_raised_at",
+      "column": "raised_at"
+    }
+  ],
+  "records": [
+    {
+      "record_id": 1,
+      "data": {
+        "alert_id": "payments-export.2026-12-03.1:failed:1",
+        "kind": "failed",
+        "run_id": "payments-export.2026-12-03.1",
+        "job": "payments-export",
+        "run_date": "2026-12-03",
+        "attempt": 1,
+        "criticality": "CRITICAL",
+        "raised_at": "2026-12-05T18:13:57.953589Z",
+        "message": "payments-export.2026-12-03.1 failed: exit 1",
+        "detail": "{\"attempt\": 1, \"reason\": \"exit 1\"}"
+      }
+    },
+    {
+      "record_id": 2,
+      "data": {
+        "alert_id": "payments-notify.2026-12-03.1:blocked:0",
+        "kind": "blocked",
+        "run_id": "payments-notify.2026-12-03.1",
+        "job": "payments-notify",
+        "run_date": "2026-12-03",
+        "attempt": 0,
+        "criticality": "NORMAL",
+        "raised_at": "2026-12-05T18:13:57.965535Z",
+        "message": "payments-notify.2026-12-03.1 cannot start: blocked: payments-export (2026-12-03) failed",
+        "detail": "{\"reason\": \"blocked: payments-export (2026-12-03) failed\"}"
+      }
+    },
+    {
+      "record_id": 3,
+      "data": {
+        "alert_id": "payments-export.2026-12-04.1:failed:1",
+        "kind": "failed",
+        "run_id": "payments-export.2026-12-04.1",
+        "job": "payments-export",
+        "run_date": "2026-12-04",
+        "attempt": 1,
+        "criticality": "CRITICAL",
+        "raised_at": "2026-12-05T18:13:58.053891Z",
+        "message": "payments-export.2026-12-04.1 failed: exit 1",
+        "detail": "{\"attempt\": 1, \"reason\": \"exit 1\"}"
+      }
+    },
+    {
+      "record_id": 4,
+      "data": {
+        "alert_id": "payments-notify.2026-12-04.1:blocked:0",
+        "kind": "blocked",
+        "run_id": "payments-notify.2026-12-04.1",
+        "job": "payments-notify",
+        "run_date": "2026-12-04",
+        "attempt": 0,
+        "criticality": "NORMAL",
+        "raised_at": "2026-12-05T18:13:58.063969Z",
+        "message": "payments-notify.2026-12-04.1 cannot start: blocked: payments-export (2026-12-04) failed",
+        "detail": "{\"reason\": \"blocked: payments-export (2026-12-04) failed\"}"
+      }
+    },
+    {
+      "record_id": 5,
+      "data": {
+        "alert_id": "payments-export.2026-12-05.1:failed:1",
+        "kind": "failed",
+        "run_id": "payments-export.2026-12-05.1",
+        "job": "payments-export",
+        "run_date": "2026-12-05",
+        "attempt": 1,
+        "criticality": "CRITICAL",
+        "raised_at": "2026-12-05T18:13:58.221555Z",
+        "message": "payments-export.2026-12-05.1 failed: exit 1",
+        "detail": "{\"attempt\": 1, \"reason\": \"exit 1\"}"
+      }
+    },
+    {
+      "record_id": 6,
+      "data": {
+        "alert_id": "payments-notify.2026-12-05.1:blocked:0",
+        "kind": "blocked",
+        "run_id": "payments-notify.2026-12-05.1",
+        "job": "payments-notify",
+        "run_date": "2026-12-05",
+        "attempt": 0,
+        "criticality": "NORMAL",
+        "raised_at": "2026-12-05T18:13:58.242287Z",
+        "message": "payments-notify.2026-12-05.1 cannot start: blocked: payments-export (2026-12-05) failed",
+        "detail": "{\"reason\": \"blocked: payments-export (2026-12-05) failed\"}"
+      }
+    }
+  ]
+}

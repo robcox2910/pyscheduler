@@ -1,0 +1,1 @@
+- {name: admin, password_hash: pbkdf2_sha256$100000$1f178f71210904b2d98abcd13de3bfd0$3a17dea77a4f8334b98ccf2afa30f45c6dcaab47d67b63de42c8adb4784a0743, role: admin}

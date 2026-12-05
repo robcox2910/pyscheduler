@@ -1,0 +1,40 @@
+{
+  "name": "configs",
+  "schema": {
+    "columns": [
+      {
+        "name": "version",
+        "data_type": "INTEGER",
+        "primary_key": true
+      },
+      {
+        "name": "loaded_at",
+        "data_type": "TIMESTAMP",
+        "not_null": true
+      },
+      {
+        "name": "digest",
+        "data_type": "TEXT",
+        "not_null": true
+      },
+      {
+        "name": "sources_json",
+        "data_type": "TEXT",
+        "not_null": true
+      }
+    ]
+  },
+  "next_id": 2,
+  "indexes": [],
+  "records": [
+    {
+      "record_id": 1,
+      "data": {
+        "version": 1,
+        "loaded_at": "2026-12-05T18:13:57.711069Z",
+        "digest": "adc188fc3fcb572e299c5db6a8f4e1b6cd0117531d0033ac98db240341bba976",
+        "sources_json": "{\"/home/claude/pyscheduler/ui-demo/pysched.yaml\": \"scheduler:\\n  name: pyscheduler-demo\\n  timezone: UTC\\n  state_dir: '/home/claude/pyscheduler/ui-demo/state'\\n  log_dir: '/home/claude/pyscheduler/ui-demo/logs'\\n  listen: 127.0.0.1:0\\n  max_running: 8\\n  api_tokens_file: '/home/claude/pyscheduler/ui-demo/seed-tokens.yaml'\\n  users_file: '/home/claude/pyscheduler/ui-demo/users.yaml'\\njobs:\\n  extract:\\n    description: Copy the day's trades out of the trading system.\\n    command: sleep 0.1\\n    schedule: manual\\n    tags: [etl]\\n    owner: data-team\\n\\n  transform:\\n    description: Turn raw trades into warehouse rows.\\n    command: sleep 0.1\\n    depends_on: [extract]\\n    tags: [etl]\\n    owner: data-team\\n\\n  fetch-rates:\\n    description: Download exchange rates; the server fails once, then answers.\\n    command: 'if test -e \\\"/home/claude/pyscheduler/ui-demo/marks/{run_date}\\\"; then exit 0; else touch \\\"/home/claude/pyscheduler/ui-demo/marks/{run_date}\\\"; exit 1; fi'\\n    schedule: manual\\n    retries: {count: 2, delay: 1s}\\n    tags: [etl, flaky]\\n    owner: data-team\\n\\n  load:\\n    description: Load the rows, priced with the day's rates.\\n    command: sleep 0.1\\n    depends_on: [transform, fetch-rates]\\n    criticality: critical\\n    tags: [etl]\\n    owner: data-team\\n\\n  report:\\n    description: Mail the morning report once the load is in.\\n    command: \\\"true\\\"\\n    depends_on: [load]\\n    tags: [etl, reports]\\n    owner: finance\\n\\n  inbox:\\n    description: Wait for the day's prices file to arrive and sit still.\\n    type: file_watcher\\n    schedule: manual\\n    watch: \\\"/home/claude/pyscheduler/ui-demo/inbox/prices.csv\\\"\\n    min_age: 0s\\n    poll: 1s\\n    give_up_after: 1m\\n    tags: [files]\\n    owner: finance\\n\\n  parse-prices:\\n    description: Read the prices the watcher found.\\n    command: sleep 0.1\\n    depends_on: [inbox]\\n    tags: [files]\\n    owner: finance\\n\\n  payments-export:\\n    description: Export the day's payments. It is broken, on purpose.\\n    command: \\\"false\\\"\\n    schedule: manual\\n    criticality: critical\\n    tags: [payments]\\n    owner: payments\\n\\n  payments-notify:\\n    description: Tell the bank the export is ready (never starts if the export fails).\\n    command: \\\"true\\\"\\n    depends_on: [payments-export]\\n    tags: [payments]\\n    owner: payments\\n\\n  payments-cleanup:\\n    description: Tidy up after a failed export.\\n    command: sleep 0.1\\n    depends_on:\\n      - {job: payments-export, on: failure}\\n    tags: [payments]\\n    owner: payments\\n\\n  housekeeping:\\n    description: Nightly tidy-up of old files.\\n    command: sleep 0.1\\n    schedule: \\\"0 3 * * *\\\"\\n    catch_up: none\\n    tags: [ops]\\n    owner: platform\\n\\n  weekly-audit:\\n    description: Monday morning audit (nothing has run yet; see the forecast).\\n    command: \\\"true\\\"\\n    schedule: \\\"0 6 * * 1\\\"\\n    catch_up: none\\n    tags: [ops]\\n    owner: platform\\n\"}"
+      }
+    }
+  ]
+}

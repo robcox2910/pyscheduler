@@ -1,0 +1,35 @@
+{
+  "name": "engine",
+  "schema": {
+    "columns": [
+      {
+        "name": "key",
+        "data_type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "value",
+        "data_type": "TEXT",
+        "not_null": true
+      }
+    ]
+  },
+  "next_id": 3,
+  "indexes": [],
+  "records": [
+    {
+      "record_id": 1,
+      "data": {
+        "key": "schema_version",
+        "value": "2"
+      }
+    },
+    {
+      "record_id": 2,
+      "data": {
+        "key": "last_tick",
+        "value": "2026-12-05T18:14:00.859356+00:00"
+      }
+    }
+  ]
+}

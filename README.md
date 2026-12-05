@@ -29,14 +29,15 @@ computer jobs. You describe your jobs in a YAML file and it:
   ever runs.
 
 It is concurrent: one event loop looks after every running job. In a test,
-200 real jobs started together and finished in about 3 s; about 35 are
-alive at any instant, because each attempt pays a Python start-up for its
+200 real jobs started together and finished in about 3 to 5 s,
+depending on the machine; only about 20 to 35 are alive at the busiest
+instant, because each attempt pays a Python start-up for its
 minder. Through it all, 99 % of the loop's 10 ms ticks are less than
 50 ms late.
 
 ## Quick Start
 
-Needs Python 3.14 and [uv](https://docs.astral.sh/uv/). POSIX only.
+Needs Python 3.14 and [uv](https://docs.astral.sh/uv/). POSIX only (macOS or Linux, not Windows).
 
 ```bash
 uv sync --all-extras

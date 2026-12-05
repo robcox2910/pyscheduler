@@ -1,0 +1,42 @@
+{
+  "name": "run_files",
+  "schema": {
+    "columns": [
+      {
+        "name": "run_id",
+        "data_type": "TEXT",
+        "primary_key": true
+      },
+      {
+        "name": "files",
+        "data_type": "TEXT",
+        "not_null": true
+      }
+    ]
+  },
+  "next_id": 4,
+  "indexes": [],
+  "records": [
+    {
+      "record_id": 1,
+      "data": {
+        "run_id": "inbox.2026-12-03.1",
+        "files": "[\"/home/claude/pyscheduler/ui-demo/inbox/prices.csv\"]"
+      }
+    },
+    {
+      "record_id": 2,
+      "data": {
+        "run_id": "inbox.2026-12-04.1",
+        "files": "[\"/home/claude/pyscheduler/ui-demo/inbox/prices.csv\"]"
+      }
+    },
+    {
+      "record_id": 3,
+      "data": {
+        "run_id": "inbox.2026-12-05.1",
+        "files": "[\"/home/claude/pyscheduler/ui-demo/inbox/prices.csv\"]"
+      }
+    }
+  ]
+}
