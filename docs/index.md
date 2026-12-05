@@ -15,22 +15,29 @@ run, *when* to run it, *what must finish first*, and *who to tell* when
 something goes wrong.
 
 PyScheduler is a small, from-scratch scheduler in the style of Autosys
-and Control-M, built to be read and learned from. It runs on our own
+and Control-M (two job schedulers that large companies use), built to be
+read and learned from. It runs on our own
 libraries: [pynet](https://github.com/robcox2910/pynet) (event loop and
 processes), [pyweb](https://github.com/robcox2910/pyweb) (the HTTP API)
 and [pydb](https://github.com/robcox2910/pydb) (the journalled store).
 
 ## Try It
 
-The repository has a small nightly ETL chain in `examples/etl.yaml`: a
-calendar, a pool, a flaky job that is retried, an on-failure clean-up and
-`previous_business_day` run dates. From the repository root:
+The repository has a small nightly ETL chain in `examples/etl.yaml`. ETL
+stands for extract, transform, load: fetch some data, tidy it up, then
+save it somewhere. The example has a calendar, a pool, a flaky job that
+is retried, an on-failure clean-up and `previous_business_day` run dates
+(each of these has its own page below). After installing PyScheduler
+(see [Install](#install)), get a copy of the repository from
+[GitHub](https://github.com/robcox2910/pyscheduler) and run these from
+its top folder. `serve` keeps running, so type the commands after it in
+a second terminal window:
 
 ```text
 pysched validate examples/etl.yaml
 pysched serve examples/etl.yaml        # leave this running
-pysched trigger extract --date 2026-10-16
-pysched trigger fetch-rates --date 2026-10-16
+pysched trigger extract --run-date 2026-10-16
+pysched trigger fetch-rates --run-date 2026-10-16
 pysched status --date 2026-10-16
 ```
 

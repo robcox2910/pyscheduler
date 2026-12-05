@@ -54,7 +54,7 @@ async def worst_lateness(job: str) -> float:
 for job in ("on the loop", "on a helper thread"):
     late = pynet.loop.run(worst_lateness(job))
     print(f"{job}: {late * 1000:.0f} ms late")
-# on the loop: 200 ms late
+# on the loop: about 200 ms late (the whole sleep)
 # on a helper thread: 0 ms late (or a millisecond or two)
 ```
 
@@ -65,13 +65,14 @@ store on disk and a real minder process for every attempt. Two hundred
 jobs of `sleep 0.2` are triggered at the same moment with
 `max_running: 200`, and the test checks that:
 
-- all 200 succeed in under **6 seconds** (about 3 s in practice);
+- all 200 succeed in under **6 seconds** (about 3 to 5 s in practice, depending on the machine);
 - at the busiest instant at least 10 attempts are alive together;
 - 99 % of the kitchen timer's ticks are less than **50 ms** late, and
   even the single worst tick is less than **250 ms** late.
 
 Two hundred jobs started together is not two hundred *alive* together:
-at any instant only about 35 are. Each attempt pays a Python start-up
+at the busiest instant only about 20 to 35 are, depending on the
+machine. Each attempt pays a Python start-up
 for its minder (about 10 ms of work), and a `sleep 0.2` is over soon
 after, so the early jobs finish while the later ones are still being
 started.
