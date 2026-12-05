@@ -1,3 +1,8 @@
+---
+title: "Time Zones and DST: the alarm still rings once"
+description: "How PyScheduler fires a job exactly once when the clocks change, in the job's own time zone, through the spring gap and the autumn repeat."
+---
+
 # Time Zones and DST (The Clocks Change, and the Alarm Still Rings Once)
 
 ## The Alarm Clock on Clock-Change Night
@@ -89,3 +94,7 @@ print(next_firing(job, ALL_DAYS, datetime(2026, 10, 25, 1, tzinfo=UTC)))
 `start` and up to `end`, one at a time. `next_firing` gives up after
 four years (1464 days) and returns `None`, which is how PyScheduler knows
 a schedule like `0 0 30 2 *` (30 February) never fires.
+
+## What's Next
+
+Next up is [Dependencies (You Can't Ice the Cake Before It's Baked)](dependencies.md): waiting for other jobs, and on-failure clean-ups.

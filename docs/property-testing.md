@@ -1,3 +1,8 @@
+---
+title: "Property testing PyScheduler"
+description: "How PyScheduler checks its cron expressions with Hypothesis: rules about the alarm clock dials that must hold for any input, and catching a bug on purpose."
+---
+
 # Property Testing (The Clock Tester Who Never Gets Bored)
 
 ## The Alarm Clock Tester

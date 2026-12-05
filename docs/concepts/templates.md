@@ -1,3 +1,8 @@
+---
+title: "Templates and Values: form letters and labels"
+description: "How {run_date} placeholders fill in commands and log paths for each run, how ${SECRET} values come from the environment, and how durations are written."
+---
+
 # Templates and Values (Form Letters and Labels)
 
 ## The Form Letter
@@ -65,3 +70,7 @@ check_name("load-warehouse_2")  # fine; "a.b" would raise ValueError
 
 Durations use `d`, `h`, `m` and `s`, each at most once and in that order,
 and must add up to more than zero.
+
+## What's Next
+
+Next up is [Cron Expressions (The Alarm Clock With Many Dials)](cron.md): when a job fires.

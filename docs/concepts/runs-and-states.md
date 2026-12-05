@@ -1,3 +1,8 @@
+---
+title: "Runs and States: the traffic lights of a run"
+description: "What a run, an attempt and an event are, how run ids are built, and the states a run moves through from queued to finished."
+---
+
 # Runs and States (The Traffic Lights of a Run)
 
 ## One Lesson, Many Tries
@@ -81,3 +86,7 @@ done = dataclasses.replace(run, state=RunState.SUCCEEDED)
 print(run.run_id, done.is_final)  # extract-trades.2026-10-17.1 True
 print(parse_run_id(run.run_id))  # ('extract-trades', datetime.date(2026, 10, 17), 1)
 ```
+
+## What's Next
+
+Next up is [Retries and Backoff (Knock Again, but Wait a Bit Longer Each Time)](retries-and-backoff.md): trying again after a failure.

@@ -1,3 +1,8 @@
+---
+title: "The Scheduler Engine: the school timetable"
+description: "What PyScheduler's engine does all day: notice when a job is due, check what it needs, find it a slot, start it and write down what happened."
+---
+
 # The Scheduler Engine (The School Timetable)
 
 ## A Day at School
@@ -140,3 +145,7 @@ async def day() -> None:
 
 pynet.loop.run(day())
 ```
+
+## What's Next
+
+Next up is [YAML (A Recipe Card With Indents)](yaml.md): how config files are written and read.

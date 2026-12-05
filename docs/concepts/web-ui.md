@@ -1,3 +1,8 @@
+---
+title: "The Web UI: the school noticeboard"
+description: "The pages of PyScheduler's web UI, who may do what, sessions and sign-out, HTTPS cookies and a seeded demo to try."
+---
+
 # The Web UI (The School Noticeboard)
 
 ## The Noticeboard in the Hall
@@ -134,3 +139,7 @@ from pyscheduler.demo import seed_demo, serve_demo
 seed_demo(Path("ui-demo"))  # writes the config, the login and the runs
 serve_demo(Path("ui-demo"), seconds=60)  # prints the address; stops after a minute
 ```
+
+## What's Next
+
+Next up is [Remote Agents (The Delivery Drivers)](remote-agents.md): `pysched-agent` workers, `agent` and `agent_tags`, lost attempts, remote logs and the two-agent demo.

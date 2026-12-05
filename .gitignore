@@ -16,3 +16,4 @@ examples/state/
 examples/logs/
 examples/inbox/*
 !examples/inbox/.gitkeep
+ui-demo/

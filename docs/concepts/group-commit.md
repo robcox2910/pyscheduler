@@ -1,3 +1,8 @@
+---
+title: "Group Commit: one trip to the post box"
+description: "How PyScheduler saves many changes to its journalled store in one trip to the disk, and why nothing acts until its change is safely written."
+---
+
 # Group Commit (One Trip to the Post Box for Many Letters)
 
 ## The Post Box
@@ -84,3 +89,7 @@ yet". The very first note a new store writes is `schema_version`, the
 shape of its tables. If you point PyScheduler at a folder written with an
 older shape, it stops with "state dir was created by an older pyscheduler
 schema; delete it" instead of misreading your history.
+
+## What's Next
+
+Next up is [Concurrency (One Waiter, Two Hundred Tables)](concurrency.md): proving 200 jobs started together finish fast without the loop stalling.

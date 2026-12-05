@@ -1,3 +1,8 @@
+---
+title: "Clocks and Launchers: a practice clock and a starting whistle"
+description: "How the engine asks a Clock for the time and a Launcher to start attempts, so tests can run a whole day on a practice clock in milliseconds."
+---
+
 # Clocks and Launchers (A Practice Clock and a Starting Whistle)
 
 ## The Practice Clock
@@ -155,3 +160,7 @@ same engine code runs for real (wall clock, real processes) and in tests
 (practice clock, pretend races). A test can check a whole day of
 schedules, retries and timeouts in milliseconds, and get the same answer
 every time.
+
+## What's Next
+
+Next up is [Group Commit (One Trip to the Post Box for Many Letters)](group-commit.md): saving many changes in one trip to the disk.

@@ -1,3 +1,8 @@
+---
+title: "The HTTP API: the front desk with wristbands"
+description: "How to talk to the scheduler over HTTP with bearer tokens, the auth modes, the routes you can call and the shape of the JSON answers."
+---
+
 # The HTTP API (The Front Desk With Wristbands)
 
 ## The Front Desk
@@ -257,9 +262,21 @@ async def visit() -> None:
     run_id = made.json()["run"]["run_id"]
     print(run_id)  # bake.2026-10-19.1
     detail = (await client.get(f"/api/runs/{run_id}", headers=local)).json()
-    print([event["actor"] for event in detail["events"]])  # ['scheduler', 'dev', 'scheduler']
+    first_two = detail["events"][:2]
+    print([(event["actor"], event["action"]) for event in first_two])
+    # [('scheduler', 'created'), ('dev', 'trigger')]
     await engine.stop()
 
 
 pynet.loop.run(visit())
 ```
+
+The logbook says who did what: the scheduler created the run, and `dev`
+(the name development mode gives a caller with no token) triggered it.
+A third event, `attempt_started` by the scheduler, follows as soon as
+the engine starts the attempt. It may or may not be there yet when you
+look, so the example prints only the first two.
+
+## What's Next
+
+Next up is [The Service and the CLI (Opening the Shop and the Remote Control)](the-service-and-cli.md): `pysched serve` and the `pysched` commands.

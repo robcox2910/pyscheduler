@@ -1,3 +1,8 @@
+---
+title: "Routing Alerts: a pigeonhole per notifier"
+description: "How alerts are routed by topic with * and # wildcards, saved before they are sent, retried, moved to a dead letter box and replayed."
+---
+
 # Routing Alerts (The Post Office With a Pigeonhole per Notifier)
 
 ## Sorting the Post
@@ -158,3 +163,7 @@ settings it was made with. A copy still in an old pigeonhole follows the
 **new** `count` all the same: it is given up on after the new number of
 tries, and moved to the fresh pigeonhole if the old one would give up
 too soon.
+
+## What's Next
+
+Next up is [Alerts (The Smoke Alarm and the Teacher Who Notices You Never Arrived)](alerts.md): every alert kind, `must_start_by`, `max_runtime`, `min_runtime`, dedupe and a job's `alerts:`.

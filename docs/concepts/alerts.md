@@ -1,3 +1,8 @@
+---
+title: "Alerts: the smoke alarm and the teacher"
+description: "Every kind of alert PyScheduler raises, the must_start_by, max_runtime and min_runtime timers, deduplication and a job's own alerts settings."
+---
+
 # Alerts (The Smoke Alarm and the Teacher Who Notices You Never Arrived)
 
 ## Two Ways to Notice Trouble
@@ -179,3 +184,7 @@ print(alerts.enabled(AlertKind.TOO_SHORT))  # False: turned off
 print(JobAlerts().enabled(AlertKind.RETRYING))  # False: off by default
 print(alert_id_for("load.2026-10-16.1", AlertKind.FAILED, 2))  # load.2026-10-16.1:failed:2
 ```
+
+## What's Next
+
+Next up is [File Watchers (Waiting at the Letterbox Until the Parcel Stops Rustling)](file-watchers.md): waiting for a file to arrive and sit still, `{files}`, give-up, and why no slot is used.

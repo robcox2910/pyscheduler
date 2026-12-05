@@ -1,3 +1,8 @@
+---
+title: "Pools and Limits: only two kids on the trampoline"
+description: "How max_running and named pools cap how many jobs run at once, who goes first from the queue, and what force start can and cannot do."
+---
+
 # Pools and Limits (Only Two Kids on the Trampoline)
 
 ## The Trampoline Rule
@@ -89,3 +94,7 @@ enough kids have climbed off to get under the new limit.
 An operator can force-start a run. It jumps to the front of the line,
 but it still has to fit: even the boss cannot squeeze a third kid onto
 a two-kid trampoline.
+
+## What's Next
+
+Next up is [The Minder (A Babysitter Who Writes a Note When the Job's Done)](the-minder.md): the small program that runs each attempt.
