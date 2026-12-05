@@ -30,10 +30,15 @@ theme:
 
 # Social cards need cairo, so they are off unless SOCIAL_CARDS is set (the
 # shared docs workflow sets it). A repo must not add its own plugins key.
+# The card design is layouts/series.yml, which the sync owns.
 plugins:
   - search
   - social:
       enabled: !ENV [SOCIAL_CARDS, false]
+      cards_layout_dir: layouts
+      cards_layout: series
+      cards_layout_options:
+        card: "A timetable for computer jobs: it starts each one on time, once the jobs it waits for are done."
 # theme:end
 
 exclude_docs: |

@@ -1,0 +1,133 @@
+# Social card layout for the "From scratch in Python" series (owned by series sync).
+# Home pages show the project name and its plain-English card line; every other
+# page shows its own title and description under a "Project · series" label.
+definitions:
+
+  - &series >-
+    {{ layout.series or "From scratch in Python" }}
+
+  - &label >-
+    {%- if layout.label and page.is_homepage -%}
+      {{ layout.label }}
+    {%- elif page.is_homepage or config.site_name == (layout.series or "From scratch in Python") -%}
+      {{ layout.series or "From scratch in Python" }}
+    {%- else -%}
+      {{ config.site_name }}  ·  {{ layout.series or "From scratch in Python" }}
+    {%- endif -%}
+
+  - &home_title >-
+    {%- if page.is_homepage -%}{{ config.site_name }}{%- endif -%}
+
+  - &page_title >-
+    {%- if not page.is_homepage -%}{{ page.meta.get("title", page.title) }}{%- endif -%}
+
+  - &description >-
+    {%- if page.is_homepage and layout.card -%}
+      {{ layout.card }}
+    {%- else -%}
+      {{ page.meta.get("description", config.site_description) | x }}
+    {%- endif -%}
+
+  - &page_title_with_site_name >-
+    {%- set series = layout.series or "From scratch in Python" -%}
+    {%- if not page.is_homepage -%}
+      {{ page.meta.get("title", page.title) }} - {{ config.site_name }}
+    {%- elif config.site_name != series -%}
+      {{ config.site_name }} - {{ series }}
+    {%- else -%}
+      {{ config.site_name }}
+    {%- endif -%}
+
+  - &meta_description >-
+    {{ page.meta.get("description", config.site_description) | x }}
+
+  - &address >-
+    {{ config.site_url | replace("https://", "") | replace("http://", "") | trim("/") }}
+
+tags:
+  og:type: website
+  og:title: *page_title_with_site_name
+  og:description: *meta_description
+  og:image: "{{ image.url }}"
+  og:image:type: "{{ image.type }}"
+  og:image:width: "{{ image.width }}"
+  og:image:height: "{{ image.height }}"
+  og:url: "{{ page.canonical_url }}"
+  twitter:card: summary_large_image
+  twitter:title: *page_title_with_site_name
+  twitter:description: *meta_description
+  twitter:image: "{{ image.url }}"
+
+size: { width: 1200, height: 630 }
+layers:
+
+  # Deep-purple background (darker than the site's #7e56c2 for contrast)
+  - background:
+      color: "#3b2470"
+
+  # Amber accent stripe down the left edge (the site's accent colour)
+  - size: { width: 20, height: 630 }
+    offset: { x: 0, y: 0 }
+    background:
+      color: "#ffc105"
+
+  # Series mark, top right: a ">_" prompt on an amber tile (drawn here, no asset)
+  - size: { width: 112, height: 112 }
+    offset: { x: 1024, y: 56 }
+    background:
+      color: "#ffc105"
+  - size: { width: 112, height: 112 }
+    offset: { x: 1024, y: 52 }
+    typography:
+      content: ">_"
+      align: center
+      color: "#3b2470"
+      line: { amount: 1, height: 1 }
+      font: { family: Roboto, style: Bold }
+
+  # Series label (or "Project · series" on inner pages)
+  - size: { width: 900, height: 40 }
+    offset: { x: 72, y: 64 }
+    typography:
+      content: *label
+      overflow: shrink
+      color: "#ffc105"
+      font: { family: Roboto, style: Bold }
+
+  # Home pages: the project name, as big as it will go on one line
+  - size: { width: 920, height: 168 }
+    offset: { x: 66, y: 128 }
+    typography:
+      content: *home_title
+      overflow: shrink
+      color: "#ffffff"
+      line: { amount: 1, height: 1.1 }
+      font: { family: Roboto, style: Bold }
+
+  # Other pages: the page title, up to three lines
+  - size: { width: 920, height: 228 }
+    offset: { x: 70, y: 128 }
+    typography:
+      content: *page_title
+      overflow: shrink
+      color: "#ffffff"
+      line: { amount: 3, height: 1.15 }
+      font: { family: Roboto, style: Bold }
+
+  # Description: the card line on home pages, page description elsewhere
+  - size: { width: 1056, height: 152 }
+    offset: { x: 72, y: 372 }
+    typography:
+      content: *description
+      overflow: shrink
+      color: "#e8e0fb"
+      line: { amount: 3, height: 1.35 }
+      font: { family: Roboto, style: Regular }
+
+  # Web address (about 50px text: still readable when the card is shown 600px wide)
+  - size: { width: 1056, height: 60 }
+    offset: { x: 72, y: 548 }
+    typography:
+      content: *address
+      color: "#a693e0"
+      font: { family: Roboto, style: Regular }
