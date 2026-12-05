@@ -1,3 +1,8 @@
+---
+title: "YAML: a recipe card with indents"
+description: "How PyScheduler's small YAML reader turns an indented config file into dictionaries, lists and text, and why every value starts as text."
+---
+
 # YAML (A Recipe Card With Indents)
 
 ## The Recipe Card
@@ -103,3 +108,7 @@ try:
 except YamlError as err:
     print(err)  # jobs.yaml:2: duplicate key 'a'
 ```
+
+## What's Next
+
+Next up is [Config Files (The Recipe Book)](config.md): turning the YAML into a checked, read-only config.

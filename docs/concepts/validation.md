@@ -1,3 +1,8 @@
+---
+title: "Validation: checking your work before the test"
+description: "How PyScheduler checks a whole config at once and lists every error and warning, such as dependency cycles and schedules that never fire."
+---
+
 # Validation (The Teacher Who Checks Your Work Before the Test)
 
 ## Marking Before the Big Day
@@ -128,3 +133,7 @@ validation leaves that job alone, so you don't get a second, confusing
 "this job has no schedule" message for the same typo. The same goes for a
 job name used twice: until you rename one of them, that job's whole-config
 checks are skipped, so fix the duplicate and validate again.
+
+## What's Next
+
+Next up is [Operator Actions (The Train Controller's Desk)](operator-actions.md): hold, kill, rerun, force and friends.

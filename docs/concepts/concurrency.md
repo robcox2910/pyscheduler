@@ -1,3 +1,8 @@
+---
+title: "Concurrency: one waiter, two hundred tables"
+description: "How one event loop looks after every running job, how slow work is moved to helper threads, and the test that starts 200 jobs together."
+---
+
 # Concurrency (One Waiter, Two Hundred Tables)
 
 ## The Busy Restaurant
@@ -118,3 +123,7 @@ late would not notice a second-long stall, and a scheduler that stalls
 for a second is a scheduler whose timeouts, kills and API answers are a
 second late. When the probe fails, find what blocked the loop and move it
 off.
+
+## What's Next
+
+Next up is [Recovery and Catch-Up (Waking Up After a Nap and Reading the Babysitter's Notes)](recovery-and-catch-up.md): restarting after a crash without losing a run.

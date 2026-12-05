@@ -1,3 +1,8 @@
+---
+title: "Dependencies: you can't ice the cake before it's baked"
+description: "How a job waits for other jobs to succeed, fail or finish, the difference between blocked and skipped, and how run dates link runs together."
+---
+
 # Dependencies (You Can't Ice the Cake Before It's Baked)
 
 ## Bake First, Ice Second
@@ -73,3 +78,7 @@ from pyscheduler.engine.runbook import RunBook
 book = RunBook()
 print(book.open_runs())  # []
 ```
+
+## What's Next
+
+Next up is [Runs and States (The Traffic Lights of a Run)](runs-and-states.md): queued, running, succeeded, failed, blocked.

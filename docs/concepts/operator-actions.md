@@ -1,3 +1,8 @@
+---
+title: "Operator Actions: the train controller's desk"
+description: "How operators hold, release, kill, rerun, force, skip and backfill runs, how every press is logged, and how a config reload swaps the timetable."
+---
+
 # Operator Actions (The Train Controller's Desk)
 
 ## The Controller's Buttons
@@ -121,3 +126,7 @@ async def shift() -> None:
 
 pynet.loop.run(shift())
 ```
+
+## What's Next
+
+Next up is [Forecast (The Weather Report for Jobs)](forecast.md): what will run tomorrow, worked out in advance.

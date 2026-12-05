@@ -1,3 +1,8 @@
+---
+title: "The Service and the CLI: opening the shop and the remote control"
+description: "How pysched serve starts and stops the scheduler in a fixed order, and how the pysched commands talk to it."
+---
+
 # The Service and the CLI (Opening the Shop and the Remote Control)
 
 ## Opening the Shop
@@ -124,3 +129,7 @@ try:
 except ApiError as exc:
     print("no scheduler here:", exc.message)
 ```
+
+## What's Next
+
+Next up is [Notifiers (The Ways to Reach Someone)](notifiers.md): log lines, commands and messages that carry an alert to a person.

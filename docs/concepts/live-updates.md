@@ -1,3 +1,8 @@
+---
+title: "Live Updates: the radio with numbered messages"
+description: "How the web UI gets live updates through server-sent events with ids, replay and reset, and how it tails a running job's log."
+---
+
 # Live Updates (The Radio With Numbered Messages)
 
 ## The Radio in the Dining Hall
@@ -111,3 +116,7 @@ print(pynet.loop.run(listen("demo-1", 1))[0])  # ('demo-5', 'reset')
 # ... and so is an id from another boot
 print(pynet.loop.run(listen("other-9", 1))[0])  # ('demo-5', 'reset')
 ```
+
+## What's Next
+
+Next up is [Graph Layout (The Seating Plan)](graph-layout.md): layers, barycentres and dashed cross-date edges.

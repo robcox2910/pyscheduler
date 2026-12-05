@@ -1,3 +1,8 @@
+---
+title: "Recovery and Catch-Up: reading the babysitter's notes"
+description: "How PyScheduler restarts after a crash: load the register, read the minders' notes, adopt what is still running and catch up missed runs."
+---
+
 # Recovery and Catch-Up (Waking Up After a Nap and Reading the Babysitter's Notes)
 
 ## Coming Home
@@ -201,3 +206,7 @@ async def second(run_id: str) -> None:
 run_id = pynet.loop.run(first())
 pynet.loop.run(second(run_id))
 ```
+
+## What's Next
+
+Next up is [Validation (The Teacher Who Checks Your Work Before the Test)](validation.md): every mistake in a config, found before it runs.

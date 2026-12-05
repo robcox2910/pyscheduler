@@ -1,3 +1,8 @@
+---
+title: "Forecast: the weather report for jobs"
+description: "How PyScheduler predicts when jobs will start, from their schedules and how long they usually take, and what the forecast cannot know."
+---
+
 # Forecast (The Weather Report for Jobs)
 
 ## "Probably Starting Around Six"
@@ -65,3 +70,7 @@ for entry in forecast(config, start, end, durations=past):
 
 The API (`GET /api/forecast`), `pysched forecast` and the
 timeline's ghost bars all use this one function.
+
+## What's Next
+
+Next up is [The HTTP API (The Front Desk With Wristbands)](http-api.md): talking to the scheduler over HTTP, with tokens.

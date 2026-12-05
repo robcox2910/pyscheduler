@@ -1,3 +1,8 @@
+---
+title: "Remote Agents: the delivery drivers"
+description: "How pysched-agent workers run jobs on other machines, how a job is placed with agent and agent_tags, and what happens when an agent is lost."
+---
+
 # Remote Agents (The Delivery Drivers)
 
 ## A Shop With Drivers
@@ -151,3 +156,7 @@ with tempfile.TemporaryDirectory() as folder:
 print(sorted(config.jobs["train"].agent_tags))  # ['gpu']
 print(config.jobs["train"].agent)  # None
 ```
+
+## What's Next
+
+Next up is [Heartbeats (The Walkie-Talkie Check-In)](heartbeats.md): how the scheduler knows an agent is still there: `agent_grace` and `lost_after`.

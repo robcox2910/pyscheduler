@@ -1,3 +1,8 @@
+---
+title: "Calendars and Run Dates: school days and homework"
+description: "How a business calendar lists working days and holidays, and how PyScheduler works out which business day each run is for."
+---
+
 # Calendars and Run Dates (School Days and Homework)
 
 ## School Days
@@ -69,3 +74,7 @@ print(monday)  # same_day -> 2026-10-19
 print(weekdays.previous(monday))  # previous_business_day -> 2026-10-16
 print(ALL_DAYS.previous(monday))  # no calendar -> 2026-10-18
 ```
+
+## What's Next
+
+Next up is [Time Zones and DST (The Clocks Change, and the Alarm Still Rings Once)](time-zones-and-dst.md): firing exactly once when the clocks change.

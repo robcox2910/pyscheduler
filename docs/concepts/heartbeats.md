@@ -1,3 +1,8 @@
+---
+title: "Heartbeats: the walkie-talkie check-in"
+description: "How agents send regular heartbeats so the scheduler knows they are still there, and what agent_grace and lost_after mean."
+---
+
 # Heartbeats (The Walkie-Talkie Check-In)
 
 ## "Still Here!"
@@ -89,3 +94,7 @@ pynet.loop.run(main())
 # 61s quiet: False
 # heartbeat: True
 ```
+
+## What's Next
+
+Next up is [Signed Messages (The Wax Seal and the Date Stamp)](signed-messages.md): HMAC seals, fresh dates, one-time nonces, and what the broker still leaves open.

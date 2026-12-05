@@ -1,3 +1,8 @@
+---
+title: "Timelines: the train timetable with ghost trains"
+description: "How the timeline page draws each job as a lane of attempt bars, with ghost bars for forecast runs, zoom levels and the day the clocks change."
+---
+
 # Timelines (The Train Timetable With Ghost Trains)
 
 ## The Departures Board
@@ -68,3 +73,11 @@ print(hour.span, hour.fraction(now))  # 2:00:00 0.5
 week = window_for(Zoom.WEEK, date(2026, 10, 25), now, london)
 print(week.span)  # 7 days, 1:00:00
 ```
+
+## What's Next
+
+That's the last concept page. To look back over every page, return to
+the [home page](../index.md), or build the tiny scheduler in the
+[tutorial](../tutorial.md) if you haven't yet. To see how PyScheduler
+checks itself with lots of random inputs, read
+[Property Testing](../property-testing.md).

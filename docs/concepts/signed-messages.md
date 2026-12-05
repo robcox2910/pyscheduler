@@ -1,3 +1,8 @@
+---
+title: "Signed Messages: the wax seal and the date stamp"
+description: "How messages between the scheduler and agents are sealed with HMAC, dated and given one-time nonces, and what the broker still leaves open."
+---
+
 # Signed Messages (The Wax Seal and the Date Stamp)
 
 ## A Letter You Can Trust
@@ -85,3 +90,7 @@ for label, make in (
 # forged -> bad signature
 # stale -> stale
 ```
+
+## What's Next
+
+Next up is [Live Updates (The Radio With Numbered Messages)](live-updates.md): server-sent events with ids, replay and reset, and the live log tail.

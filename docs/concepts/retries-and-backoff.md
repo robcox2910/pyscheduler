@@ -1,3 +1,8 @@
+---
+title: "Retries and Backoff: knock again, but wait longer"
+description: "How a failed job is retried with waits that grow each time, what counts as a failure, and how timeouts ask a job to stop and then make it."
+---
+
 # Retries and Backoff (Knock Again, but Wait a Bit Longer Each Time)
 
 ## Knocking on a Friend's Door
@@ -83,3 +88,7 @@ for n in range(1, 5):
 # 3 0:04:00
 # 4 0:05:00   <- capped by max_delay
 ```
+
+## What's Next
+
+Next up is [Pools and Limits (Only Two Kids on the Trampoline)](pools-and-limits.md): how many jobs may run at once.

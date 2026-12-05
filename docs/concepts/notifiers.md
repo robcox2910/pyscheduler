@@ -1,3 +1,8 @@
+---
+title: "Notifiers: the ways to reach someone"
+description: "The notifier types that carry an alert to a person (log, command, webhook, slack, telegram and email), how to try one, and plug-in types."
+---
+
 # Notifiers (The Ways to Reach Someone)
 
 ## The School Office Has Many Ways to Get a Message Out
@@ -152,3 +157,7 @@ Another package can add its own type by registering an entry point in the
 `pyscheduler.notifiers` group. The entry point's name is the `type`, and
 it loads to a function `(definition, settings) -> notifier` that raises
 `ValueError` with a friendly message for bad options.
+
+## What's Next
+
+Next up is [Routing Alerts (The Post Office With a Pigeonhole per Notifier)](routing-alerts.md): topics, `*` and `#`, retries, dead letters and replay.

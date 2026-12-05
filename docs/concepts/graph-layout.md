@@ -1,3 +1,8 @@
+---
+title: "Graph Layout: the seating plan"
+description: "How the dependency graph places jobs in columns by layer, orders rows with barycentres, and draws cross-date links as dashed lines."
+---
+
 # Graph Layout (The Seating Plan)
 
 ## Who Sits Where
@@ -62,3 +67,7 @@ for name, (layer, row) in sorted(result.positions.items(), key=lambda kv: kv[1])
 # the same input in any order draws the same picture
 assert layout(list(reversed(nodes)), list(reversed(edges))) == result
 ```
+
+## What's Next
+
+Next up is [Timelines (The Train Timetable With Ghost Trains)](timelines.md): lanes, bars, ghost bars and the day the clocks change.

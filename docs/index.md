@@ -1,10 +1,9 @@
 ---
 title: "Build your own job scheduler in Python"
+description: "How a job scheduler works, built from scratch in Python: cron schedules, business calendars, dependencies, retries, pools, crash recovery, an HTTP API, alerts, remote agents and a web UI, explained simply."
 ---
 
-# PyScheduler: Build your own job scheduler in Python
-
-## The School Timetable
+# PyScheduler: Build Your Own Job Scheduler in Python
 
 A school runs on a timetable. Maths is at nine, lunch is at twelve, and
 the science lab can only start once the teacher has set out the kit. The
@@ -14,12 +13,58 @@ A **job scheduler** is a timetable for computer jobs. It knows *what* to
 run, *when* to run it, *what must finish first*, and *who to tell* when
 something goes wrong.
 
+## What You'll Learn
+
+- How a scheduler decides when a job is due, with cron schedules, business
+  calendars and time zones, even on the nights the clocks change.
+- How jobs wait for each other, retry after a failure and share a limited
+  number of slots.
+- How a scheduler writes everything down first, so it can crash, restart
+  and carry on without losing a run.
+- How one event loop looks after 200 running jobs at once without falling behind.
+- How people control it: a command line, an HTTP API with tokens, alerts
+  and a web page.
+- How jobs can run on other computers, with signed messages and heartbeats.
+
+## Where to Start
+
+1. Build one yourself first: the [step-by-step tutorial](tutorial.md) has
+   you write a tiny job scheduler, with repeating jobs, dependencies and
+   retries on a pretend clock, in about 100 lines of plain Python.
+2. Then read [The Scheduler Engine](concepts/scheduler.md) to see what
+   PyScheduler's engine does all day.
+3. After that, follow the [Learning Path](#learning-path) (the same order
+   as the menu).
+
+## Install
+
+You need Python 3.14 or newer, on macOS or Linux (it doesn't run on Windows).
+Install it with pip, Python's tool for installing packages, which comes
+with Python:
+
+```bash
+pip install fromscratch-pyscheduler
+```
+
+Then type `pysched --help` in a terminal to see every command, or try the
+example below.
+
+Or get the whole series at once with `pip install fromscratch-pystack`.
+To read the code or run the tests, clone it from
+[GitHub](https://github.com/robcox2910/pyscheduler) and install
+[uv](https://docs.astral.sh/uv/getting-started/installation/), then run
+`uv sync --all-extras` and `uv run pytest`.
+
+## How It Is Built
+
 PyScheduler is a small, from-scratch scheduler in the style of Autosys
 and Control-M (two job schedulers that large companies use), built to be
 read and learned from. It runs on our own
 libraries: [pynet](https://github.com/robcox2910/pynet) (event loop and
-processes), [pyweb](https://github.com/robcox2910/pyweb) (the HTTP API)
-and [pydb](https://github.com/robcox2910/pydb) (the journalled store).
+processes), [pyweb](https://github.com/robcox2910/pyweb) (the HTTP API),
+[pydb](https://github.com/robcox2910/pydb) (the journalled store) and
+[pymq](https://github.com/robcox2910/pymq) (the message broker that
+carries alerts and talks to remote agents).
 
 ## Try It
 
@@ -28,7 +73,7 @@ stands for extract, transform, load: fetch some data, tidy it up, then
 save it somewhere. The example has a calendar, a pool, a flaky job that
 is retried, an on-failure clean-up and `previous_business_day` run dates
 (each of these has its own page below). After installing PyScheduler
-(see [Install](#install)), get a copy of the repository from
+(see [Install](#install) above), get a copy of the repository from
 [GitHub](https://github.com/robcox2910/pyscheduler) and run these from
 its top folder. `serve` keeps running, so type the commands after it in
 a second terminal window:
@@ -57,11 +102,6 @@ for name, job in config.jobs.items():
 # load ['transform', 'fetch-rates']
 # cleanup ['load']
 ```
-
-Want to build one yourself first? The
-[step-by-step tutorial](tutorial.md) has you write a tiny job scheduler,
-with repeating jobs, dependencies and retries on a pretend clock, in about
-100 lines of plain Python.
 
 ## Learning Path
 
@@ -101,10 +141,4 @@ with something you can run.
 31. [Graph Layout (The Seating Plan)](concepts/graph-layout.md): Layers, barycentres and dashed cross-date edges.
 32. [Timelines (The Train Timetable With Ghost Trains)](concepts/timelines.md): Lanes, bars, ghost bars and the day the clocks change.
 
-## Install
-
-```bash
-pip install fromscratch-pyscheduler
-```
-
-Or get the whole series at once with `pip install fromscratch-pystack`. To read the code or run the tests, clone it from [GitHub](https://github.com/robcox2910/pyscheduler).
+This project is part of the [From scratch in Python](https://robcox2910.github.io/) series.

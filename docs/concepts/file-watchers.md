@@ -1,3 +1,8 @@
+---
+title: "File Watchers: waiting at the letterbox"
+description: "How a file watcher job waits for files to arrive and stop changing, hands them on with {files}, gives up in time and uses no slot."
+---
+
 # File Watchers (Waiting at the Letterbox Until the Parcel Stops Rustling)
 
 ## Waiting for a Parcel
@@ -167,3 +172,7 @@ async def main() -> None:
 pynet.loop.run(main())
 # True ['trades_20261019.csv']
 ```
+
+## What's Next
+
+Next up is [The Web UI (The School Noticeboard)](web-ui.md): the board, run pages, roles and the seeded demo.

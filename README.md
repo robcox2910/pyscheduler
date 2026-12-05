@@ -1,7 +1,11 @@
 # PyScheduler
 
-An educational Autosys / Control-M style job scheduler, built from scratch
-in Python on our own libraries: [pynet](https://github.com/robcox2910/pynet)
+Build your own job scheduler, a timetable that runs computer jobs on time and in the right order, from scratch in Python.
+
+Part of the [From scratch in Python](https://robcox2910.github.io/) series.
+
+It is an educational Autosys / Control-M style job scheduler, built on our
+own libraries: [pynet](https://github.com/robcox2910/pynet)
 (event loop and processes), [pyweb](https://github.com/robcox2910/pyweb)
 (web server) and [pydb](https://github.com/robcox2910/pydb) (journalled
 database). From v0.2, alerts and remote agents also use

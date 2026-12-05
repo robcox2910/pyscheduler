@@ -1,3 +1,8 @@
+---
+title: "Config Files: the recipe book"
+description: "How the config loader checks every line of your YAML, collects every mistake in one go, fills in defaults and makes a read-only config."
+---
+
 # Config Files (The Recipe Book)
 
 ## Scribbles and the Clean Copy
@@ -96,3 +101,7 @@ agents:
 - Secrets never appear in the API, the UI or the config history.
 - The broker has no authentication or encryption: use loopback, a trusted
   network or a tunnel. See [Signed Messages](signed-messages.md).
+
+## What's Next
+
+Next up is [Templates and Values (Form Letters and Labels)](templates.md): `{run_date}` placeholders and `${SECRET}` variables.

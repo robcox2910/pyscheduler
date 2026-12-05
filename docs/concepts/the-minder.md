@@ -1,3 +1,8 @@
+---
+title: "The Minder: a babysitter who writes a note"
+description: "The small program that runs each attempt, passes on stop requests and writes a note saying how the job ended, so a scheduler crash loses nothing."
+---
+
 # The Minder (A Babysitter Who Writes a Note When the Job's Done)
 
 ## The Babysitter
@@ -118,3 +123,7 @@ The scheduler could run jobs itself, but then if the scheduler crashed, it
 would come back with no idea how the jobs it was watching had ended. With
 a minder per attempt, the note is waiting on disk when the scheduler
 restarts. It costs one small extra Python process per running job.
+
+## What's Next
+
+Next up is [Clocks and Launchers (A Practice Clock and a Starting Whistle)](clocks-and-launchers.md): real and fake clocks; how attempts are started.
