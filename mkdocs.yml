@@ -56,6 +56,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - "Tutorial: Build Your Own": tutorial.md
   - Concepts:
       - "The Scheduler Engine (The School Timetable)": concepts/scheduler.md
       - "YAML (A Recipe Card With Indents)": concepts/yaml.md

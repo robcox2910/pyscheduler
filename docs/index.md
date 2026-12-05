@@ -51,6 +51,11 @@ for name, job in config.jobs.items():
 # cleanup ['load']
 ```
 
+Want to build one yourself first? The
+[step-by-step tutorial](tutorial.md) has you write a tiny job scheduler,
+with repeating jobs, dependencies and retries on a pretend clock, in about
+100 lines of plain Python.
+
 ## Learning Path
 
 Read these in order; each page starts with an everyday picture and ends
