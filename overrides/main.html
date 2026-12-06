@@ -1,5 +1,50 @@
 {% extends "base.html" %}
 
+{#- Accessibility fixes for Material's theme, shared by every site in the series.
+    Lighthouse and axe found these on every site; each rule says what it fixes.
+    WCAG 2.2 AA needs 4.5:1 contrast for text. -#}
+{% block styles %}
+  {{ super() }}
+  <style>
+    /* Light code blocks: Material's greys are 4.47:1 on #f5f5f5; #666666 is 5.27:1. */
+    [data-md-color-scheme="default"] {
+      --md-code-hl-comment-color: #666666;
+      --md-code-hl-operator-color: #666666;
+      --md-code-hl-punctuation-color: #666666;
+      --md-code-hl-generic-color: #666666;
+      --md-code-hl-variable-color: #666666;
+    }
+    /* Dark code blocks: numbers (4.45:1) and built-in names (4.48:1) on #272a35. */
+    [data-md-color-scheme="slate"] {
+      --md-code-hl-number-color: #ef8174;
+      --md-code-hl-constant-color: #a094e6;
+    }
+    /* Links in text need more than colour to stand out (WCAG 1.4.1). */
+    .md-typeset a:not(.headerlink):not(.md-button) {
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+    /* The version and stars in the header were faded to 3.73:1. */
+    .md-source__facts {
+      opacity: 1;
+    }
+    /* "Made with Material for MkDocs" was 4.48:1 on the footer. */
+    .md-copyright {
+      color: var(--md-footer-fg-color--light);
+    }
+  </style>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script>
+    // The search box has role="dialog", and every dialog needs a name.
+    document.querySelectorAll('.md-search[role="dialog"]').forEach(function (dialog) {
+      dialog.setAttribute("aria-label", "Search");
+    });
+  </script>
+{% endblock %}
+
 {% block analytics %}
   {{ super() }}
   <script data-goatcounter="https://robcox.goatcounter.com/count"
