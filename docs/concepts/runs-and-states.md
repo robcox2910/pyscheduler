@@ -37,6 +37,13 @@ scheduled ──> waiting ──> queued ──> running ──> succeeded
                          skipped, cancelled  (operator, or on: failure rules)
 ```
 
+In words: the usual journey is scheduled, waiting, queued, running and then
+succeeded. A waiting run can become blocked, and is checked again later. A
+running run can end as failed, or go to retry_wait and then back to queued for
+another try. An operator can hold a run that is waiting, queued or in
+retry_wait. Skipped and cancelled come from an operator, or from `on: failure`
+rules.
+
 - **scheduled**: the run exists; its time has come.
 - **waiting**: red light. It is waiting for the jobs it depends on, or for
   its own previous run to finish.
