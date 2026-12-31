@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.14"
 
 [[package]]
@@ -346,11 +346,11 @@ wheels = [
 
 [[package]]
 name = "fromscratch-pynet"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/70/ee/ae041491adb4ce50d19fbc3d572417151a4ddced76332030a306a7b99cc1/fromscratch_pynet-0.2.0.tar.gz", hash = "sha256:01a040ede10b56b7860e4034a4ee22942a8539ddb60512a77bbb1c99afc6888e", size = 281429, upload-time = "2026-10-26T11:54:50.064Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/14/ec/b8d23cd1a470172a8f1991ab73c5dd305f2528c67b663ef54ce6dade40f1/fromscratch_pynet-0.3.0.tar.gz", hash = "sha256:629622ada05868889e7ade835d096213174895781e7bfe288d952c7ac593cef7", size = 330330, upload-time = "2026-12-31T18:56:30.964Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/78/2d/53b36eab586a75f972d4e277d91bc64802a0647c803d646ad1302c554e3c/fromscratch_pynet-0.2.0-py3-none-any.whl", hash = "sha256:6cf61a2c756ea17598c091dfc52a7c432a20cbb62a896f08909b1adff8812caa", size = 95331, upload-time = "2026-10-26T11:54:48.526Z" },
+    { url = "https://files.pythonhosted.org/packages/4d/03/827edfb17c33196acaa8d994362159469e24354d098000bb8bd4cfd4b9e2/fromscratch_pynet-0.3.0-py3-none-any.whl", hash = "sha256:d319939451903d0a8ad7f12514cb83e9527520f6004198e93d1700800dcc3e2b", size = 103785, upload-time = "2026-12-31T18:56:29.613Z" },
 ]
 
 [[package]]
@@ -396,15 +396,15 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "fromscratch-pyweb"
-version = "0.4.0"
+version = "0.4.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "fromscratch-pycrypt" },
     { name = "fromscratch-pynet" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/26/ff/f2b0c7e33ae6c5cb8f00e8dea2d0786ed2ca9aa4ddc8e3b637318972d830/fromscratch_pyweb-0.4.0.tar.gz", hash = "sha256:8f03bf08884a5c004442d7c01264b44c82b4f4e9253b0d6b65702388984ee461", size = 223815, upload-time = "2026-10-26T12:04:39.701Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/59/18/8bc08d146dcc852d1f39943c5610ccf20f0a4815f3f6ea04838ea93f0732/fromscratch_pyweb-0.4.2.tar.gz", hash = "sha256:69fae5341913e35f06602a0e2c226435f32665dabfec0facec09c3643b576a6b", size = 235179, upload-time = "2026-12-31T20:03:25.874Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c3/20/df06cc31f6ad5df1fa69ce833fbaefea7c57b2c8945ed7f6f319a43fe8c2/fromscratch_pyweb-0.4.0-py3-none-any.whl", hash = "sha256:16f3b4a61978fe8d5bc778a8a08c7be629e052af803599b7cecc246b9e9e3cc1", size = 68175, upload-time = "2026-10-26T12:04:38.311Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/7b/c9a0088b03a039f1381f6cdc11e5d45e347a8aab9d1b96f8d5b9e1379fcf/fromscratch_pyweb-0.4.2-py3-none-any.whl", hash = "sha256:3fa37149627d4b7d48ed36c7d80406b0e44ed0a7e9b4b4e5fc361a9290b1083b", size = 66361, upload-time = "2026-12-31T20:03:24.565Z" },
 ]
 
 [[package]]

@@ -96,7 +96,8 @@ class TestLifecycle:
             with socket.create_connection((HOST, port), timeout=1):
                 pass
             with (
-                pytest.raises(ConnectionRefusedError),
+                # A firewall in stealth mode drops the attempt instead of refusing it.
+                pytest.raises((ConnectionRefusedError, TimeoutError)),
                 socket.create_connection((lan, port), timeout=1),
             ):
                 pass
